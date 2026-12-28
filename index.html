@@ -409,7 +409,7 @@
 
     .sets-header {
       display: grid;
-      grid-template-columns: 28px 1.25fr 1fr 48px 44px;
+      grid-template-columns: 34px 1.25fr 1fr 48px 44px;
       gap: 6px;
       padding: 0 2px;
       font-size: 10.5px;
@@ -422,7 +422,7 @@
 
     .set-row {
       display: grid;
-      grid-template-columns: 28px 1.25fr 1fr 48px 44px;
+      grid-template-columns: 34px 1.25fr 1fr 48px 44px;
       gap: 6px;
       align-items: center;
       background: var(--surface-2);
@@ -432,16 +432,33 @@
       transition: background 0.15s, border-color 0.15s;
     }
 
+    .set-row.is-top:not(.done) {
+      border-color: rgba(245, 158, 11, 0.24);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), var(--surface-2) 38%);
+    }
+
     .set-row.done {
       background: rgba(16, 185, 129, 0.11);
       border-color: rgba(16, 185, 129, 0.35);
     }
 
     .set-idx {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
       text-align: center;
+      border-radius: 7px;
+      padding: 4px 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .set-idx.tag-top {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .set-idx.tag-bo {
+      background: var(--cyan-dim);
+      color: var(--cyan);
     }
 
     .stepper {
@@ -1001,7 +1018,7 @@
         <div class="brand-dot"></div>
         <div>
           <div class="brand-title">Hypertrophy Tracker</div>
-          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v2 Smart Prog</div>
+          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • Top/Back-Off</div>
         </div>
       </div>
       <div class="header-actions">
@@ -1105,6 +1122,18 @@
 
       <div class="setting-row">
         <div>
+          <div style="font-weight:700;font-size:14px;">Back-Off Weight Drop</div>
+          <div style="font-size:11.5px;color:var(--muted);">Auto load reduction after heavy Top Set(s)</div>
+        </div>
+        <select class="week-select" id="backOffDropSelect">
+          <option value="10">−10%</option>
+          <option value="12">−12% (Default)</option>
+          <option value="15">−15%</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
           <div style="font-weight:700;font-size:14px;">Rest Timer Chime</div>
           <div style="font-size:11.5px;color:var(--muted);">Audio beep when rest hits 00:00 (screen open)</div>
         </div>
@@ -1153,30 +1182,30 @@
       day: 1,
       short: 'Push A',
       title: 'Push A — Chest, Triceps, Delts & Abs',
-      focus: '19 working sets • Alternating Chest/Triceps + Delts buffer',
+      focus: '19 sets • Top-Set / Back-Off • Alternating Chest/Triceps + Delts buffer',
       isRest: false,
       exercises: [
-        { id: 'd1_incline', name: 'Incline Chest Press (Machine/Smith)', sets: 4, minR: 6, maxR: 10, rest: 150, startW: 72.5, step: 2.5, rir: 1, warmup: true, peak: 120, nov26: 105, note: 'Compound chest priority (1–2 RIR). Full stretch, controlled touch.' },
-        { id: 'd1_ohtri', name: 'Overhead Cable Triceps Extension', sets: 3, minR: 8, maxR: 12, rest: 90, startW: 40, step: 1.25, rir: 1, peak: null, nov26: null, note: 'Full elbow flexion behind head for long-head stretch; buffers pecs.' },
-        { id: 'd1_butterfly', name: 'Butterfly (Pec Deck)', sets: 3, minR: 10, maxR: 15, rest: 90, startW: 95, step: 2.5, rir: 1, peak: 174, nov26: 147, note: 'Zero triceps load — recovers triceps while finishing chest.' },
-        { id: 'd1_latraise', name: 'Seitenhebengerät (Lateral Raise)', sets: 4, minR: 12, maxR: 16, rest: 90, startW: 55, step: 1.25, rir: 1, peak: 97, nov26: 87, note: 'Scapular plane (~25° forward), avoid shrugging; extra buffer before pushdowns.' },
-        { id: 'd1_pushdown', name: 'Trizeps-Strecker (Seil)', sets: 2, minR: 10, maxR: 14, rest: 90, startW: 52.5, step: 1.25, rir: 1, peak: 90, nov26: 80, note: 'Elbows pinned to ribs; full lockout.' },
-        { id: 'd1_abs', name: 'Bauchmaschine / Cable Crunch', sets: 3, minR: 10, maxR: 15, rest: 90, startW: 45, step: 2.5, rir: 1, peak: 73, nov26: 69, note: 'Flex the spine cleanly; spaced 96h before Legs & Abs.' }
+        { id: 'd1_incline', name: 'Incline Chest Press (Machine/Smith)', sets: 4, topSets: 2, topMinR: 6, topMaxR: 8, boMinR: 9, boMaxR: 12, rest: 150, startW: 77.5, step: 2.5, rir: 1, warmup: true, peak: 120, nov26: 105, note: '2 heavy top sets (1–2 RIR), then drop weight for 2 back-off sets.' },
+        { id: 'd1_ohtri', name: 'Overhead Cable Triceps Extension', sets: 3, topSets: 1, topMinR: 8, topMaxR: 10, boMinR: 11, boMaxR: 14, rest: 90, startW: 42.5, step: 1.25, rir: 1, peak: null, nov26: null, note: '1 heavy stretch top set + 2 back-off sets; buffers pecs.' },
+        { id: 'd1_butterfly', name: 'Butterfly (Pec Deck)', sets: 3, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 100, step: 2.5, rir: 1, peak: 174, nov26: 147, note: '1 heavy top set + 2 back-off sets; zero triceps load.' },
+        { id: 'd1_latraise', name: 'Seitenhebengerät (Lateral Raise)', sets: 4, topSets: 2, topMinR: 10, topMaxR: 12, boMinR: 13, boMaxR: 16, rest: 90, startW: 57.5, step: 1.25, rir: 1, peak: 97, nov26: 87, note: 'Scapular plane (~25° forward); 2 top + 2 back-off sets.' },
+        { id: 'd1_pushdown', name: 'Trizeps-Strecker (Seil)', sets: 2, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 55, step: 1.25, rir: 1, peak: 90, nov26: 80, note: '1 heavy top set + 1 clean back-off set to 0–1 RIR.' },
+        { id: 'd1_abs', name: 'Bauchmaschine / Cable Crunch', sets: 3, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 47.5, step: 2.5, rir: 1, peak: 73, nov26: 69, note: 'Flex the spine cleanly; spaced 96h before Legs & Abs.' }
       ]
     },
     {
       day: 2,
       short: 'Pull A',
       title: 'Pull A — Back Width, Thickness & Biceps',
-      focus: '16 working sets • Pullover + Reverse Fly buffers between curls',
+      focus: '16 sets • Top-Set / Back-Off • Pullover + Reverse Fly curl buffers',
       isRest: false,
       exercises: [
-        { id: 'd2_latpull', name: 'Latzug-Maschine (Neutral Grip)', sets: 3, minR: 6, maxR: 10, rest: 150, startW: 72.5, step: 2.5, rir: 1, warmup: true, peak: 117, nov26: 102, note: 'Full overhead stretch; drive elbows down toward hips.' },
-        { id: 'd2_row', name: 'Rudermaschine (Chest-Supported)', sets: 3, minR: 8, maxR: 12, rest: 150, startW: 82.5, step: 2.5, rir: 1, peak: 128, nov26: 117, note: 'Elbows ~45°; chest support removes spinal fatigue.' },
-        { id: 'd2_pullover', name: 'Straight-Arm Cable Pullover', sets: 2, minR: 10, maxR: 15, rest: 90, startW: 35, step: 2.5, rir: 1, peak: null, nov26: null, note: 'Direct lat work with zero biceps load (swap w/ Reverse Butterfly if triceps are sore).' },
-        { id: 'd2_inccurl', name: 'Incline Dumbbell Curl (45°, per DB)', sets: 3, minR: 8, maxR: 12, rest: 90, startW: 12, step: 1.0, rir: 1, peak: null, nov26: null, note: 'Elbows pinned behind torso; MRI-backed biceps brachii bias.' },
-        { id: 'd2_revfly', name: 'Reverse Butterfly', sets: 3, minR: 12, maxR: 16, rest: 90, startW: 55, step: 1.25, rir: 1, peak: 100, nov26: 87, note: 'Splits your two curl exercises so biceps & forearms recover.' },
-        { id: 'd2_hammer', name: 'Rope Hammer Curl', sets: 2, minR: 10, maxR: 14, rest: 90, startW: 30, step: 1.25, rir: 1, peak: null, nov26: null, note: 'Targets brachialis & brachioradialis thickness while fresher.' }
+        { id: 'd2_latpull', name: 'Latzug-Maschine (Neutral Grip)', sets: 3, topSets: 1, topMinR: 6, topMaxR: 8, boMinR: 9, boMaxR: 12, rest: 150, startW: 75, step: 2.5, rir: 1, warmup: true, peak: 117, nov26: 102, note: '1 heavy top set + 2 back-off sets; full overhead stretch.' },
+        { id: 'd2_row', name: 'Rudermaschine (Chest-Supported)', sets: 3, topSets: 1, topMinR: 6, topMaxR: 9, boMinR: 10, boMaxR: 13, rest: 150, startW: 85, step: 2.5, rir: 1, peak: 128, nov26: 117, note: 'Elbows ~45°; 1 heavy top set + 2 controlled back-off sets.' },
+        { id: 'd2_pullover', name: 'Straight-Arm Cable Pullover', sets: 2, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 37.5, step: 2.5, rir: 1, peak: null, nov26: null, note: 'Zero biceps load (swap w/ Reverse Butterfly if triceps are sore).' },
+        { id: 'd2_inccurl', name: 'Incline Dumbbell Curl (45°, per DB)', sets: 3, topSets: 1, topMinR: 8, topMaxR: 10, boMinR: 11, boMaxR: 14, rest: 90, startW: 13, step: 1.0, rir: 1, peak: null, nov26: null, note: 'Elbows pinned behind torso; 1 heavy DB top set + 2 lighter sets.' },
+        { id: 'd2_revfly', name: 'Reverse Butterfly', sets: 3, topSets: 1, topMinR: 10, topMaxR: 12, boMinR: 13, boMaxR: 16, rest: 90, startW: 57.5, step: 1.25, rir: 1, peak: 100, nov26: 87, note: 'Splits your two curl exercises so biceps & forearms recover.' },
+        { id: 'd2_hammer', name: 'Rope Hammer Curl', sets: 2, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 32.5, step: 1.25, rir: 1, peak: null, nov26: null, note: '1 heavy top set + 1 back-off set for brachialis thickness.' }
       ]
     },
     {
@@ -1191,43 +1220,43 @@
       day: 4,
       short: 'Push B',
       title: 'Push B — Heavy Flat Press, Delts & Triceps',
-      focus: '15 working sets • Keep both presses first; Lateral Raise buffers triceps',
+      focus: '15 sets • Top-Set / Back-Off • Both presses first, Delts buffer triceps',
       isRest: false,
       exercises: [
-        { id: 'd4_flatpress', name: 'Flat Chest Press (Machine/Smith)', sets: 4, minR: 6, maxR: 10, rest: 150, startW: 72.5, step: 2.5, rir: 1, warmup: true, peak: 120, nov26: 105, note: 'Primary horizontal press to rebuild chest thickness.' },
-        { id: 'd4_convpress', name: 'Converging / Incline DB Press', sets: 3, minR: 8, maxR: 12, rest: 120, startW: 65, step: 2.5, rir: 1, peak: null, nov26: null, note: 'Deep controlled pec stretch; 1–2 RIR. Do not put triceps before this.' },
-        { id: 'd4_cableraise', name: 'Cable Lateral Raise (hip height)', sets: 4, minR: 12, maxR: 16, rest: 90, startW: 10, step: 1.0, rir: 1, peak: null, nov26: null, note: 'Buffer between pressing & triceps; sweep away from torso.' },
-        { id: 'd4_ohtri2', name: 'Overhead Cable / EZ-Bar Triceps Ext', sets: 2, minR: 8, maxR: 12, rest: 90, startW: 40, step: 1.25, rir: 1, peak: null, nov26: null, note: 'Full stretch behind head; caps session triceps at 7.5 fractional.' },
-        { id: 'd4_singlepush', name: 'Single-Arm Cable Triceps Pushdown', sets: 2, minR: 10, maxR: 14, rest: 90, startW: 17.5, step: 1.25, rir: 1, peak: null, nov26: null, note: 'Smooth tension curve; gentle on elbows.' }
+        { id: 'd4_flatpress', name: 'Flat Chest Press (Machine/Smith)', sets: 4, topSets: 2, topMinR: 6, topMaxR: 8, boMinR: 9, boMaxR: 12, rest: 150, startW: 77.5, step: 2.5, rir: 1, warmup: true, peak: 120, nov26: 105, note: '2 heavy horizontal top sets (1–2 RIR) + 2 back-off sets.' },
+        { id: 'd4_convpress', name: 'Converging / Incline DB Press', sets: 3, topSets: 1, topMinR: 6, topMaxR: 9, boMinR: 10, boMaxR: 13, rest: 120, startW: 70, step: 2.5, rir: 1, peak: null, nov26: null, note: '1 heavy top set + 2 back-off sets; keep before triceps.' },
+        { id: 'd4_cableraise', name: 'Cable Lateral Raise (hip height)', sets: 4, topSets: 2, topMinR: 10, topMaxR: 12, boMinR: 13, boMaxR: 16, rest: 90, startW: 11, step: 1.0, rir: 1, peak: null, nov26: null, note: 'Buffer between pressing & triceps; 2 top + 2 back-off sets.' },
+        { id: 'd4_ohtri2', name: 'Overhead Cable / EZ-Bar Triceps Ext', sets: 2, topSets: 1, topMinR: 8, topMaxR: 10, boMinR: 11, boMaxR: 14, rest: 90, startW: 42.5, step: 1.25, rir: 1, peak: null, nov26: null, note: 'Full stretch behind head; 1 top + 1 back-off set.' },
+        { id: 'd4_singlepush', name: 'Single-Arm Cable Triceps Pushdown', sets: 2, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 18.75, step: 1.25, rir: 1, peak: null, nov26: null, note: '1 heavy top set + 1 smooth back-off set.' }
       ]
     },
     {
       day: 5,
       short: 'Pull B',
       title: 'Pull B — Upper Back, Lats & Preacher Biceps',
-      focus: '14 working sets • Reverse Butterfly buffer before curls',
+      focus: '14 sets • Top-Set / Back-Off • Reverse Butterfly buffers curls',
       isRest: false,
       exercises: [
-        { id: 'd5_widerow', name: 'Wide-Grip Chest-Supported Row', sets: 4, minR: 8, maxR: 12, rest: 150, startW: 80, step: 2.5, rir: 1, warmup: true, peak: 128, nov26: 117, note: 'Pronated grip, flared elbows for upper back & rear delts.' },
-        { id: 'd5_widepull', name: 'Wide-Grip Lat Pulldown', sets: 3, minR: 8, maxR: 12, rest: 150, startW: 70, step: 2.5, rir: 1, peak: 117, nov26: 102, note: 'Full stretch at top; pull smoothly to upper chest.' },
-        { id: 'd5_revfly2', name: 'Reverse Butterfly', sets: 3, minR: 12, maxR: 16, rest: 90, startW: 55, step: 1.25, rir: 1, peak: 100, nov26: 87, note: 'Biceps breather before direct curls; keep elbows fixed.' },
-        { id: 'd5_preacher', name: 'Bizeps-Curl Maschine / Preacher', sets: 2, minR: 8, maxR: 12, rest: 90, startW: 52.5, step: 1.25, rir: 1, peak: 86, nov26: 81, note: 'Pairs with Incline Curl for brachialis/brachioradialis growth.' },
-        { id: 'd5_inccurl2', name: 'Incline Dumbbell Curl (45°, per DB)', sets: 2, minR: 10, maxR: 14, rest: 90, startW: 12, step: 1.0, rir: 1, peak: null, nov26: null, note: 'Second stretched-biceps stimulus; 7.5 fractional session cap.' }
+        { id: 'd5_widerow', name: 'Wide-Grip Chest-Supported Row', sets: 4, topSets: 2, topMinR: 6, topMaxR: 9, boMinR: 10, boMaxR: 13, rest: 150, startW: 85, step: 2.5, rir: 1, warmup: true, peak: 128, nov26: 117, note: '2 heavy flared-elbow top sets + 2 back-off sets.' },
+        { id: 'd5_widepull', name: 'Wide-Grip Lat Pulldown', sets: 3, topSets: 1, topMinR: 6, topMaxR: 9, boMinR: 10, boMaxR: 13, rest: 150, startW: 75, step: 2.5, rir: 1, peak: 117, nov26: 102, note: '1 heavy top set + 2 back-off sets; full top stretch.' },
+        { id: 'd5_revfly2', name: 'Reverse Butterfly', sets: 3, topSets: 1, topMinR: 10, topMaxR: 12, boMinR: 13, boMaxR: 16, rest: 90, startW: 57.5, step: 1.25, rir: 1, peak: 100, nov26: 87, note: 'Biceps breather before direct curls; keep elbows fixed.' },
+        { id: 'd5_preacher', name: 'Bizeps-Curl Maschine / Preacher', sets: 2, topSets: 1, topMinR: 8, topMaxR: 10, boMinR: 11, boMaxR: 14, rest: 90, startW: 57.5, step: 1.25, rir: 1, peak: 86, nov26: 81, note: '1 heavy top set + 1 back-off set; pairs w/ Incline Curl.' },
+        { id: 'd5_inccurl2', name: 'Incline Dumbbell Curl (45°, per DB)', sets: 2, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 13, step: 1.0, rir: 1, peak: null, nov26: null, note: '1 heavy stretched-biceps top set + 1 back-off set.' }
       ]
     },
     {
       day: 6,
       short: 'Legs',
       title: 'Legs & Abs — Maintenance+ & Hamstring Fix',
-      focus: '18 working sets • Alternating Quads/Hams • Straps on RDLs',
+      focus: '18 sets • Top-Set / Back-Off • Alternating Quads/Hams',
       isRest: false,
       exercises: [
-        { id: 'd6_legpress', name: 'Beinpresse (or Hack Squat)', sets: 3, minR: 6, maxR: 10, rest: 150, startW: 132.5, step: 5.0, rir: 1, warmup: true, peak: 239, nov26: 185, note: 'Deep knee flexion without lower back lifting off pad.' },
-        { id: 'd6_rdl', name: 'Barbell / DB Romanian Deadlift', sets: 3, minR: 6, maxR: 10, rest: 150, startW: 80, step: 5.0, rir: 2, peak: null, nov26: null, note: 'Use straps so Pull B grip never limits hamstrings/glutes.' },
-        { id: 'd6_legext', name: 'Bein-Extension', sets: 2, minR: 10, maxR: 15, rest: 90, startW: 87.5, step: 2.5, rir: 1, peak: 147, nov26: 132, note: 'Alternates back to quads while hamstrings recover before Seated Curl.' },
-        { id: 'd6_legcurl', name: 'Leg-Curl (Seated)', sets: 3, minR: 8, maxR: 12, rest: 105, startW: 50, step: 2.5, rir: 1, peak: 113, nov26: 72, note: 'Fresher hamstrings after Leg Ext; rebuild your −36% slide.' },
-        { id: 'd6_calves', name: 'Wadenpresse (Straight Knee)', sets: 4, minR: 10, maxR: 15, rest: 90, startW: 172.5, step: 5.0, rir: 1, peak: 267, nov26: 267, note: 'Straight unlocked knees beat seated for gastrocnemius; no bouncing.' },
-        { id: 'd6_hangabs', name: 'Hanging Leg Raise', sets: 3, minR: 10, maxR: 15, rest: 90, startW: 0, step: 2.5, rir: 1, peak: null, nov26: null, note: 'Curl pelvis up; 0 kg = bodyweight, add ankle/DB weight over time.' }
+        { id: 'd6_legpress', name: 'Beinpresse (or Hack Squat)', sets: 3, topSets: 1, topMinR: 6, topMaxR: 8, boMinR: 9, boMaxR: 12, rest: 150, startW: 140, step: 5.0, rir: 1, warmup: true, peak: 239, nov26: 185, note: '1 heavy top set + 2 controlled back-off sets; deep knee flexion.' },
+        { id: 'd6_rdl', name: 'Barbell / DB Romanian Deadlift', sets: 3, topSets: 1, topMinR: 6, topMaxR: 8, boMinR: 9, boMaxR: 12, rest: 150, startW: 85, step: 5.0, rir: 2, peak: null, nov26: null, note: 'Use straps; 1 heavy top set (2 RIR) + 2 cleaner back-off sets.' },
+        { id: 'd6_legext', name: 'Bein-Extension', sets: 2, topSets: 1, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 92.5, step: 2.5, rir: 1, peak: 147, nov26: 132, note: 'Alternates back to quads while hamstrings recover.' },
+        { id: 'd6_legcurl', name: 'Leg-Curl (Seated)', sets: 3, topSets: 1, topMinR: 8, topMaxR: 10, boMinR: 11, boMaxR: 14, rest: 105, startW: 52.5, step: 2.5, rir: 1, peak: 113, nov26: 72, note: 'Fresher hamstrings after Leg Ext; rebuild your −36% slide.' },
+        { id: 'd6_calves', name: 'Wadenpresse (Straight Knee)', sets: 4, topSets: 2, topMinR: 8, topMaxR: 11, boMinR: 12, boMaxR: 15, rest: 90, startW: 187.5, step: 5.0, rir: 1, peak: 267, nov26: 267, note: 'Straight unlocked knees; 2 heavy top sets + 2 back-off sets.' },
+        { id: 'd6_hangabs', name: 'Hanging Leg Raise', sets: 3, topSets: 1, topMinR: 10, topMaxR: 15, boMinR: 10, boMaxR: 15, rest: 90, startW: 0, step: 2.5, rir: 1, peak: null, nov26: null, note: 'Curl pelvis up; 0 kg = BW (auto-applies back-off once weighted).' }
       ]
     },
     {
@@ -1272,7 +1301,8 @@
       settings: {
         startWeekday: 1, // Monday = Day 1
         sound: true,
-        currentWeek: 1
+        currentWeek: 1,
+        backOffDropPct: 12
       },
       logs: {},         // "w1_d1_d1_incline": { sets: [{w, r, rir, done, ts}] }
       restChecks: {},   // "w1_d3": { sleep: true, ... }
@@ -1392,15 +1422,38 @@
     return null;
   }
 
+  function getBackOffDropPct() {
+    const v = Number(state.settings.backOffDropPct);
+    return (v >= 5 && v <= 25) ? v : 12;
+  }
+
+  function calcBackOffWeight(topW, step, dropPct) {
+    const pct = dropPct != null ? dropPct : getBackOffDropPct();
+    if (!topW || topW <= 0) return 0;
+    const raw = Math.max(0, topW * (1 - pct / 100));
+    const isGrid = Math.abs(topW / step - Math.round(topW / step)) < 0.01;
+    const snap = isGrid ? (step >= 1 ? step : 0.5) : 0.5;
+    let bo = roundStep(raw, snap);
+    if (bo >= topW) {
+      bo = Math.max(0, roundStep(topW - step, snap));
+    }
+    return Number(bo.toFixed(2));
+  }
+
   function computeProgression(prevSets, ex) {
+    const dropPct = getBackOffDropPct();
     const done = (prevSets || []).filter(s => s.done);
     if (!done.length) {
+      const tw = ex.startW;
+      const bw = calcBackOffWeight(tw, ex.step, dropPct);
       return {
-        w: ex.startW,
-        r: ex.minR,
+        topW: tw,
+        topR: ex.topMinR,
+        boW: bw,
+        boR: ex.boMinR,
         mode: 'default',
         deltaW: 0,
-        mainW: ex.startW,
+        baseTopW: tw,
         badgeText: '',
         badgeClass: 'badge-muted',
         bannerTone: '',
@@ -1409,154 +1462,149 @@
       };
     }
 
-    // 1. Main working weight (modal weight if >=50% and >=2 sets; else highest-e1RM set weight)
-    const counts = new Map();
-    done.forEach(s => {
-      const w = Number(s.w) || 0;
-      counts.set(w, (counts.get(w) || 0) + 1);
-    });
-    let maxCount = 0;
-    counts.forEach(c => { if (c > maxCount) maxCount = c; });
+    const topN = ex.topSets || 1;
+    const maxW = Math.max(...done.map(s => Number(s.w) || 0));
 
-    let mainW = ex.startW;
-    if (maxCount >= Math.ceil(done.length / 2) && maxCount >= 2) {
-      let bestW = -1;
-      counts.forEach((c, w) => { if (c === maxCount && w > bestW) bestW = w; });
-      mainW = bestW;
-    } else {
-      let bestSet = done[0];
-      let bestScore = -1;
-      done.forEach(s => {
-        const w = Number(s.w) || 0;
-        const r = Number(s.r) || 0;
-        const score = calcE1RM(w, r);
-        if (score > bestScore || (score === bestScore && w > Number(bestSet.w))) {
-          bestScore = score;
-          bestSet = s;
-        }
-      });
-      mainW = Number(bestSet.w) || 0;
+    // Identify Top Sets (first topN completed sets; protect against lighter Set 1 feeler)
+    const firstTop = done.slice(0, topN);
+    let topDone = firstTop;
+    if (maxW > 0 && firstTop.some(s => (Number(s.w) || 0) < maxW * 0.92)) {
+      const heavy = done.filter(s => (Number(s.w) || 0) >= maxW * 0.92);
+      if (heavy.length) topDone = heavy.slice(0, topN);
     }
 
-    // 2. Analyze working sets (>=90% of mainW, or all sets for bodyweight)
-    let workSets = mainW > 0 ? done.filter(s => (Number(s.w) || 0) >= mainW * 0.90) : done;
-    if (!workSets.length) workSets = done;
-
-    const repsList = workSets.map(s => Number(s.r) || 0);
-    const rirList = workSets.map(s => (s.rir === 0 || s.rir ? Number(s.rir) : ex.rir));
-    const avgR = repsList.reduce((a, b) => a + b, 0) / repsList.length;
-    const minRHit = Math.min(...repsList);
-    const avgRir = rirList.reduce((a, b) => a + b, 0) / rirList.length;
+    const baseTopW = Math.max(...topDone.map(s => Number(s.w) || 0));
+    const topReps = topDone.map(s => Number(s.r) || 0);
+    const topRirs = topDone.map(s => (s.rir === 0 || s.rir ? Number(s.rir) : ex.rir));
+    const avgTopR = topReps.reduce((a, b) => a + b, 0) / topReps.length;
+    const minTopR = Math.min(...topReps);
+    const avgTopRir = topRirs.reduce((a, b) => a + b, 0) / topRirs.length;
     const targetRir = Number(ex.rir);
 
-    const adjReps = repsList.map((r, i) => r + Math.min(2, rirList[i] - targetRir));
-    const avgAdjR = adjReps.reduce((a, b) => a + b, 0) / adjReps.length;
+    const adjTopReps = topReps.map((r, i) => r + Math.min(2, topRirs[i] - targetRir));
+    const avgAdjTopR = adjTopReps.reduce((a, b) => a + b, 0) / adjTopReps.length;
 
-    const coreDone = (prevSets || []).slice(0, ex.sets).filter(s => s.done);
-    const allCoreHitMax =
-      coreDone.length >= ex.sets &&
-      coreDone.every(s => (Number(s.r) || 0) >= ex.maxR) &&
-      (mainW === 0 || coreDone.every(s => (Number(s.w) || 0) >= mainW * 0.90));
+    const allTopHitMax = (topDone.length >= topN) && topReps.every(r => r >= ex.topMaxR);
+    const highRirTopBump =
+      minTopR >= ex.topMinR &&
+      avgTopRir >= targetRir + 1.0 &&
+      avgAdjTopR >= ex.topMaxR &&
+      topReps.some((r, i) => r >= ex.topMaxR - 1 && topRirs[i] >= targetRir + 1);
 
-    const highRirAtTopCount = repsList.filter((r, i) => r >= ex.maxR && rirList[i] >= targetRir + 1).length;
-    const easyHighRirBump =
-      workSets.length >= Math.max(2, ex.sets - 1) &&
-      minRHit >= ex.minR &&
-      avgRir >= targetRir + 1.0 &&
-      avgAdjR >= ex.maxR &&
-      highRirAtTopCount >= Math.ceil(workSets.length / 2);
-
-    const severeCrash = (avgR < ex.minR - 1.5) || (minRHit <= ex.minR - 4 && avgR < ex.minR);
-    const mildUnder = (avgR < ex.minR) || (repsList.filter(r => r < ex.minR).length >= Math.ceil(workSets.length / 2));
+    const severeCrash = (avgTopR < ex.topMinR - 1.5) || (minTopR <= ex.topMinR - 3 && avgTopR < ex.topMinR);
+    const mildUnder = avgTopR < ex.topMinR;
 
     const step = Number(ex.step);
-    const isGrid = Math.abs(mainW / step - Math.round(mainW / step)) < 0.01;
-    const applyDelta = (baseW, delta) => {
-      const raw = Math.max(0, baseW + delta);
-      if (isGrid) return roundStep(raw, step >= 1 ? step : 0.5);
-      return roundStep(raw, 0.5);
+    const isGrid = Math.abs(baseTopW / step - Math.round(baseTopW / step)) < 0.01;
+    const applyDelta = (w0, delta) => {
+      const raw = Math.max(0, w0 + delta);
+      const snap = isGrid ? (step >= 1 ? step : 0.5) : 0.5;
+      return Number(roundStep(raw, snap).toFixed(2));
     };
 
-    // Decision 1: Bump Weight (Clean Level-Up or High-RIR Top Reps)
-    if (allCoreHitMax || easyHighRirBump) {
-      const doubleBump = allCoreHitMax && avgRir >= targetRir + 2.0;
+    // Decision 1: Bump Top-Set Weight (and recalculate Back-Off at -dropPct)
+    if (allTopHitMax || highRirTopBump) {
+      const doubleBump = allTopHitMax && avgTopRir >= targetRir + 2.0;
       const mult = doubleBump ? 2 : 1;
-      const newW = applyDelta(mainW, step * mult);
-      const deltaW = Number((newW - mainW).toFixed(2));
-      const tag = (doubleBump || (easyHighRirBump && !allCoreHitMax)) ? 'High RIR' : 'Level Up';
+      const newTopW = applyDelta(baseTopW, step * mult);
+      const deltaW = Number((newTopW - baseTopW).toFixed(2));
+      const newBoW = calcBackOffWeight(newTopW, step, dropPct);
+      const tag = (doubleBump || (highRirTopBump && !allTopHitMax)) ? 'High RIR' : 'Top Level Up';
       return {
-        w: newW,
-        r: ex.minR,
+        topW: newTopW,
+        topR: ex.topMinR,
+        boW: newBoW,
+        boR: ex.boMinR,
         mode: 'bump',
         deltaW,
-        mainW,
-        badgeText: `↑ +${fmtNum(deltaW)} kg (${tag})`,
+        baseTopW,
+        badgeText: `Top ↑ +${fmtNum(deltaW)} kg (${tag})`,
         badgeClass: 'badge-emerald',
         bannerTone: '',
-        bannerLeft: tag === 'High RIR' ? `High RIR at top reps — ready for more load` : `Hit ${ex.maxR} reps across all sets!`,
-        bannerRight: `Next wk: ${fmtNum(newW)} kg × ${ex.minR}`
+        bannerLeft: tag === 'High RIR' ? `Top set high RIR — bump load` : `Top set hit ${ex.topMaxR} reps!`,
+        bannerRight: `Next: ${fmtNum(newTopW)} / ${fmtNum(newBoW)} kg`
       };
     }
 
-    // Decision 2: Auto-Reduce Weight (Rep Crash or Below Rep Range)
-    if ((severeCrash || mildUnder) && mainW > 0) {
+    // Decision 2: Auto-Reduce Top-Set Weight (and recalculate Back-Off)
+    if ((severeCrash || mildUnder) && baseTopW > 0) {
       const pctDrop = severeCrash ? 0.075 : 0.04;
       const minStepDrop = severeCrash ? step * 2 : step;
-      let newW = applyDelta(mainW, -Math.max(minStepDrop, mainW * pctDrop));
-      if (newW >= mainW) newW = Math.max(0, Number((mainW - step).toFixed(2)));
-      const deltaW = Number((newW - mainW).toFixed(2));
-      const label = severeCrash ? 'Rep Crash' : 'Below Range';
+      let newTopW = applyDelta(baseTopW, -Math.max(minStepDrop, baseTopW * pctDrop));
+      if (newTopW >= baseTopW) newTopW = Math.max(0, Number((baseTopW - step).toFixed(2)));
+      const deltaW = Number((newTopW - baseTopW).toFixed(2));
+      const newBoW = calcBackOffWeight(newTopW, step, dropPct);
+      const label = severeCrash ? 'Top Crash' : 'Below Range';
       return {
-        w: newW,
-        r: ex.minR,
+        topW: newTopW,
+        topR: ex.topMinR,
+        boW: newBoW,
+        boR: ex.boMinR,
         mode: 'reduce',
         deltaW,
-        mainW,
-        badgeText: `↓ ${fmtNum(deltaW)} kg (${label})`,
+        baseTopW,
+        badgeText: `Top ↓ ${fmtNum(deltaW)} kg (${label})`,
         badgeClass: severeCrash ? 'badge-red' : 'badge-amber',
         bannerTone: severeCrash ? 'tone-red' : 'tone-amber',
-        bannerLeft: severeCrash ? `Set crashed to ${minRHit} reps (<${ex.minR})` : `Avg ${avgR.toFixed(1)} reps fell below ${ex.minR}`,
-        bannerRight: `Next wk: ${fmtNum(newW)} kg × ${ex.minR}`
+        bannerLeft: severeCrash ? `Top set crashed to ${minTopR} reps (<${ex.topMinR})` : `Top avg ${avgTopR.toFixed(1)} reps < ${ex.topMinR}`,
+        bannerRight: `Next: ${fmtNum(newTopW)} / ${fmtNum(newBoW)} kg`
       };
     }
 
-    // Decision 3: Hold Weight -> +1 Rep Target (or +2 if very easy RIR)
-    const baseRep = Math.round(avgR);
-    if (mainW === 0 && baseRep < ex.minR) {
-      const nextBwRep = Math.min(ex.minR, baseRep + 1);
+    // Decision 3: Hold Top Weight -> +1/+2 Rep Target on Top Set(s) & Recalc/Progress Back-Off
+    const baseRep = Math.round(avgTopR);
+    if (baseTopW === 0 && baseRep < ex.topMinR) {
+      const nextBwRep = Math.min(ex.topMinR, baseRep + 1);
       return {
-        w: 0,
-        r: nextBwRep,
+        topW: 0,
+        topR: nextBwRep,
+        boW: 0,
+        boR: nextBwRep,
         mode: 'hold',
         deltaW: 0,
-        mainW: 0,
+        baseTopW: 0,
         badgeText: `BW • +1 rep target (${nextBwRep})`,
         badgeClass: 'badge-cyan',
         bannerTone: 'tone-cyan',
-        bannerLeft: `Build bodyweight reps toward ${ex.minR}`,
-        bannerRight: `Next wk: BW × ${nextBwRep}`
+        bannerLeft: `Build bodyweight reps toward ${ex.topMinR}`,
+        bannerRight: `Next: BW × ${nextBwRep}`
       };
     }
 
-    const repNudge = (avgRir >= targetRir + 1.5 && avgR <= ex.maxR - 2) ? 2 : 1;
-    const targetR = Math.min(ex.maxR, Math.max(ex.minR, baseRep + repNudge));
-    const pushHint = avgRir >= targetRir + 1.0 ? ' • Push RIR' : '';
-    const atTop = baseRep >= ex.maxR;
+    const repNudge = (avgTopRir >= targetRir + 1.5 && avgTopR <= ex.topMaxR - 2) ? 2 : 1;
+    const newTopR = Math.min(ex.topMaxR, Math.max(ex.topMinR, baseRep + repNudge));
+    const newBoW = calcBackOffWeight(baseTopW, step, dropPct);
+
+    // If previous session already used back-off weight near newBoW, nudge back-off reps +1
+    const prevBoSets = done.slice(topN).filter(s => {
+      const sw = Number(s.w) || 0;
+      return newBoW === 0 || Math.abs(sw - newBoW) <= Math.max(step, newBoW * 0.06);
+    });
+    let newBoR = ex.boMinR;
+    if (prevBoSets.length) {
+      const avgBoR = prevBoSets.reduce((a, b) => a + (Number(b.r) || 0), 0) / prevBoSets.length;
+      newBoR = Math.min(ex.boMaxR, Math.max(ex.boMinR, Math.round(avgBoR) + 1));
+    }
+
+    const atTop = baseRep >= ex.topMaxR;
+    const pushHint = avgTopRir >= targetRir + 1.0 ? ' • Push RIR' : '';
     const badgeText = atTop
-      ? `Hold ${fmtNum(mainW)} kg • Hit ${ex.maxR} all sets`
-      : `Hold ${fmtNum(mainW)} kg • +${Math.max(1, targetR - baseRep)} rep${pushHint}`;
+      ? `Top ${fmtNum(baseTopW)} kg • Hit ${ex.topMaxR} all top`
+      : `Top ${fmtNum(baseTopW)} kg • +${Math.max(1, newTopR - baseRep)} rep${pushHint}`;
 
     return {
-      w: mainW,
-      r: targetR,
+      topW: baseTopW,
+      topR: newTopR,
+      boW: newBoW,
+      boR: newBoR,
       mode: 'hold',
       deltaW: 0,
-      mainW,
+      baseTopW,
       badgeText,
       badgeClass: 'badge-cyan',
       bannerTone: 'tone-cyan',
-      bannerLeft: atTop ? `Close to level-up — hit ${ex.maxR} on every set` : `Hold ${fmtNum(mainW)} kg & beat reps${pushHint}`,
-      bannerRight: `Next wk: ${fmtNum(mainW)} kg × ${targetR}`
+      bannerLeft: atTop ? `Hit ${ex.topMaxR} on all top sets to bump` : `Hold top ${fmtNum(baseTopW)} kg & beat reps${pushHint}`,
+      bannerRight: `Next: ${fmtNum(baseTopW)}×${newTopR} / ${fmtNum(newBoW)}×${newBoR}`
     };
   }
 
@@ -1569,11 +1617,22 @@
       return { sets: state.logs[k].sets, prev, prevProg };
     }
 
-    const defaultW = prevProg ? prevProg.w : ex.startW;
-    const defaultR = prevProg ? prevProg.r : ex.minR;
+    const dropPct = getBackOffDropPct();
+    const topW = prevProg ? prevProg.topW : ex.startW;
+    const topR = prevProg ? prevProg.topR : ex.topMinR;
+    const boW = prevProg ? prevProg.boW : calcBackOffWeight(topW, ex.step, dropPct);
+    const boR = prevProg ? prevProg.boR : ex.boMinR;
+    const topN = ex.topSets || 1;
+
     const sets = [];
     for (let i = 0; i < ex.sets; i++) {
-      sets.push({ w: defaultW, r: defaultR, rir: ex.rir, done: false });
+      const isTop = i < topN;
+      sets.push({
+        w: isTop ? topW : boW,
+        r: isTop ? topR : boR,
+        rir: ex.rir,
+        done: false
+      });
     }
     return { sets, prev, prevProg };
   }
@@ -1831,10 +1890,13 @@
       </div>
     `;
 
+    const dropPct = getBackOffDropPct();
     exRenderData.forEach(({ ex, sets, prev, prevProg }) => {
       const allDone = sets.every(s => s.done);
       const doneList = sets.filter(s => s.done);
-      const curOutcome = doneList.length >= ex.sets ? computeProgression(sets, ex) : null;
+      const topN = ex.topSets || 1;
+      const boN = Math.max(0, ex.sets - topN);
+      const curOutcome = doneList.length >= topN ? computeProgression(sets, ex) : null;
       const bestE1RM = doneList.length
         ? Math.max(...doneList.map(s => calcE1RM(Number(s.w), Number(s.r))))
         : calcE1RM(Number(sets[0].w), Number(sets[0].r));
@@ -1862,10 +1924,11 @@
           </div>
         `;
       } else if (ex.nov26) {
+        const initBo = calcBackOffWeight(ex.startW, ex.step, dropPct);
         prevHtml = `
           <div class="ex-prev">
             <span>Nov '26 1RM: <strong style="color:var(--text);">${ex.nov26} kg</strong> (Peak: ${ex.peak} kg)</span>
-            <span class="badge badge-muted">Start: ${fmtNum(ex.startW)} kg</span>
+            <span class="badge badge-muted">Top ${fmtNum(ex.startW)} / BO ${fmtNum(initBo)} kg</span>
           </div>
         `;
       }
@@ -1878,11 +1941,11 @@
         const f3 = Math.max(0, roundStep(w0 * 0.90, 2.5));
         warmupHtml = `
           <button class="warmup-toggle" data-warmup-toggle="${ex.id}">
-            <span>Warm-Up Feeder Sets (for ${fmtNum(w0)} kg)</span>
+            <span>Warm-Up Feeder Sets (for Top ${fmtNum(w0)} kg)</span>
             <span>Tap to view ▾</span>
           </button>
           <div class="warmup-box" id="warmup-${ex.id}">
-            <div>Progressive ramp-up (stop well shy of fatigue):</div>
+            <div>Mandatory ramp-up before heavy Top Set 1 (zero fatigue):</div>
             <div class="warmup-grid">
               <div class="warmup-chip"><span>50%</span><strong>${fmtNum(f1)} kg × 6</strong></div>
               <div class="warmup-chip"><span>75%</span><strong>${fmtNum(f2)} kg × 4</strong></div>
@@ -1892,18 +1955,22 @@
         `;
       }
 
+      const hasUncheckedBo = sets.slice(topN).some(s => !s.done);
+
       html += `
         <article class="ex-card ${allDone ? 'all-done' : ''}" data-ex="${ex.id}">
           <div class="ex-head">
             <h2 class="ex-name">${ex.name}</h2>
-            <span class="badge ${allDone ? 'badge-emerald' : 'badge-muted'}">${ex.sets}×${ex.minR}–${ex.maxR}</span>
+            <span class="badge ${allDone ? 'badge-emerald' : 'badge-amber'}">${topN}T + ${boN}B</span>
           </div>
           <div class="ex-sub">
+            <span>Top: <strong style="color:var(--amber);">${ex.topMinR}–${ex.topMaxR}</strong></span>
+            <span>•</span>
+            <span>BO (−${dropPct}%): <strong style="color:var(--cyan);">${ex.boMinR}–${ex.boMaxR}</strong></span>
+            <span>•</span>
             <span>Rest: <strong>${restLabel}</strong></span>
             <span>•</span>
-            <span>Target RIR: <strong>${ex.rir}–2</strong></span>
-            <span>•</span>
-            <span>Step: <strong>+${fmtNum(ex.step)} kg</strong></span>
+            <span>RIR: <strong>${ex.rir}–2</strong></span>
           </div>
           <div class="ex-note-line">${ex.note}</div>
           ${prevHtml}
@@ -1911,15 +1978,18 @@
 
           <div class="sets-wrap">
             <div class="sets-header">
-              <span>#</span>
+              <span>Type</span>
               <span>Weight (kg)</span>
               <span>Reps</span>
               <span>RIR</span>
               <span>Log</span>
             </div>
-            ${sets.map((s, idx) => `
-              <div class="set-row ${s.done ? 'done' : ''}" data-ex="${ex.id}" data-idx="${idx}">
-                <div class="set-idx">${idx + 1}</div>
+            ${sets.map((s, idx) => {
+              const isTop = idx < topN;
+              const tagTxt = isTop ? `T${idx + 1}` : `B${idx - topN + 1}`;
+              return `
+              <div class="set-row ${isTop ? 'is-top' : 'is-bo'} ${s.done ? 'done' : ''}" data-ex="${ex.id}" data-idx="${idx}">
+                <div class="set-idx ${isTop ? 'tag-top' : 'tag-bo'}">${tagTxt}</div>
                 <div class="stepper">
                   <button class="step-btn" data-action="w-dec" data-ex="${ex.id}" data-idx="${idx}">−</button>
                   <input class="step-input" type="number" inputmode="decimal" step="${ex.step}" value="${fmtNum(Number(s.w))}" data-field="w" data-ex="${ex.id}" data-idx="${idx}" aria-label="Weight" />
@@ -1933,16 +2003,18 @@
                 <button class="rir-btn" data-action="rir" data-ex="${ex.id}" data-idx="${idx}">${s.rir} RIR</button>
                 <button class="check-btn" data-action="toggle-done" data-ex="${ex.id}" data-idx="${idx}" aria-label="Complete Set">${s.done ? '✓' : ''}</button>
               </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
 
           <div class="ex-footer">
             <div class="e1rm-pill">
               ${doneList.length ? 'Session' : 'Est.'} e1RM: <strong>${bestE1RM > 0 ? bestE1RM.toFixed(1) + ' kg' : 'BW'}</strong>${peakHtml}
             </div>
-            <div style="display:flex;gap:6px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${hasUncheckedBo && Number(sets[0].w) > 0 ? `<button class="mini-btn" data-action="sync-bo" data-ex="${ex.id}">↺ BO −${dropPct}%</button>` : ''}
               <button class="mini-btn" data-action="start-timer" data-ex="${ex.id}">⏱ ${restLabel}</button>
-              <button class="mini-btn" data-action="add-set" data-ex="${ex.id}">+ Set</button>
+              <button class="mini-btn" data-action="add-set" data-ex="${ex.id}">+ BO</button>
             </div>
           </div>
 
@@ -1971,7 +2043,7 @@
       const done = isDayCompleted(week, p);
       const exList = p.isRest
         ? '7.5–8.5h sleep • 7k–10k steps • 5 g creatine'
-        : p.exercises.map(e => `${e.name.split('(')[0].trim()} (${e.sets}×${e.minR}–${e.maxR})`).join(' · ');
+        : p.exercises.map(e => `${e.name.split('(')[0].trim()} (${e.topSets}T×${e.topMinR}–${e.topMaxR} + ${e.sets - e.topSets}B×${e.boMinR}–${e.boMaxR})`).join(' · ');
       const setCount = p.exercises.reduce((a, b) => a + b.sets, 0);
       return `
         <div class="sched-item" data-jump-day="${p.day}">
@@ -2294,9 +2366,36 @@
 
     const entry = ensureLogEntry(week, planDay.day, ex);
 
+    const syncUncheckedFromTop = (topWeight) => {
+      const topN = ex.topSets || 1;
+      const boW = calcBackOffWeight(topWeight, ex.step);
+      entry.sets.forEach((row, i) => {
+        if (i === 0 || row.done) return;
+        row.w = i < topN ? topWeight : boW;
+      });
+    };
+
+    if (action === 'sync-bo') {
+      const topN = ex.topSets || 1;
+      const topRows = entry.sets.slice(0, topN);
+      const refTopW = Math.max(...topRows.map(r => Number(r.w) || 0));
+      const boW = calcBackOffWeight(refTopW, ex.step);
+      entry.sets.forEach((row, i) => {
+        if (i >= topN && !row.done) row.w = boW;
+      });
+      saveState();
+      renderAll();
+      showToast(`Back-off synced to ${fmtNum(boW)} kg (−${getBackOffDropPct()}%)`);
+      return;
+    }
+
     if (action === 'add-set') {
-      const last = entry.sets[entry.sets.length - 1] || { w: ex.startW, r: ex.minR, rir: ex.rir };
-      entry.sets.push({ w: last.w, r: last.r, rir: last.rir, done: false });
+      const topN = ex.topSets || 1;
+      const topW = Number((entry.sets[0] || {}).w) || ex.startW;
+      const boW = calcBackOffWeight(topW, ex.step);
+      const last = entry.sets[entry.sets.length - 1];
+      const useW = entry.sets.length >= topN && last ? last.w : boW;
+      entry.sets.push({ w: useW, r: ex.boMinR, rir: ex.rir, done: false });
       saveState();
       renderAll();
       return;
@@ -2307,8 +2406,10 @@
 
     if (action === 'w-inc') {
       s.w = roundStep(Number(s.w) + ex.step, ex.step < 1 ? 0.5 : ex.step);
+      if (idx === 0 && !s.done) syncUncheckedFromTop(s.w);
     } else if (action === 'w-dec') {
       s.w = Math.max(0, roundStep(Number(s.w) - ex.step, ex.step < 1 ? 0.5 : ex.step));
+      if (idx === 0 && !s.done) syncUncheckedFromTop(s.w);
     } else if (action === 'r-inc') {
       s.r = Number(s.r) + 1;
     } else if (action === 'r-dec') {
@@ -2343,6 +2444,14 @@
     const entry = ensureLogEntry(week, planDay.day, ex);
     if (entry.sets[idx]) {
       entry.sets[idx][field] = field === 'r' ? Math.round(val) : val;
+      if (field === 'w' && idx === 0 && !entry.sets[0].done) {
+        const topN = ex.topSets || 1;
+        const boW = calcBackOffWeight(val, ex.step);
+        entry.sets.forEach((row, i) => {
+          if (i === 0 || row.done) return;
+          row.w = i < topN ? val : boW;
+        });
+      }
       saveState();
       renderAll();
     }
@@ -2403,7 +2512,7 @@
     }
     const el = document.getElementById('pwaStatusBadges');
     el.innerHTML = `
-      <span class="badge badge-cyan">v2 Smart Progression</span>
+      <span class="badge badge-amber">v3 Top-Set / Back-Off</span>
       <span class="badge ${isStandalone ? 'badge-emerald' : 'badge-amber'}">${isStandalone ? 'Installed Home Screen App' : 'Safari Tab (Add to Home Screen)'}</span>
       <span class="badge ${swActive ? 'badge-emerald' : 'badge-muted'}">${swActive ? 'Offline Cache Ready' : 'Online Mode'}</span>
       <span class="badge ${persisted ? 'badge-emerald' : 'badge-cyan'}">${persisted ? 'Persistent Storage Granted' : 'LocalStorage Active'}</span>
@@ -2414,6 +2523,7 @@
     resetConfirmArmed = false;
     document.getElementById('resetDataBtn').textContent = 'Reset Data';
     document.getElementById('startWeekdaySelect').value = String(state.settings.startWeekday);
+    document.getElementById('backOffDropSelect').value = String(getBackOffDropPct());
     document.getElementById('toggleSoundBtn').textContent = state.settings.sound ? 'On' : 'Off';
     document.getElementById('pasteBackupInput').value = '';
     updatePwaStatusBadges();
@@ -2436,6 +2546,13 @@
     selectedDay = getTodayPlanDay();
     renderAll();
     showToast('Schedule aligned');
+  });
+
+  document.getElementById('backOffDropSelect').addEventListener('change', (e) => {
+    state.settings.backOffDropPct = Number(e.target.value);
+    saveState();
+    renderAll();
+    showToast(`Back-off drop set to −${state.settings.backOffDropPct}%`);
   });
 
   document.getElementById('toggleSoundBtn').addEventListener('click', () => {
@@ -2522,17 +2639,19 @@
   });
 
   document.getElementById('exportCsvBtn').addEventListener('click', () => {
-    const rows = [['Date', 'Week', 'Day', 'Exercise', 'Set', 'Weight_kg', 'Reps', 'RIR', 'Epley_e1RM']];
+    const rows = [['Date', 'Week', 'Day', 'Exercise', 'Set', 'Type', 'Weight_kg', 'Reps', 'RIR', 'Epley_e1RM']];
     for (let w = 1; w <= 16; w++) {
       PLAN.forEach(p => {
         p.exercises.forEach(ex => {
           const entry = state.logs[logKey(w, p.day, ex.id)];
           if (!entry || !entry.sets) return;
+          const topN = ex.topSets || 1;
           entry.sets.forEach((s, idx) => {
             if (!s.done) return;
             const dt = s.ts ? s.ts.slice(0, 10) : '';
             const e1rm = calcE1RM(Number(s.w), Number(s.r)).toFixed(1);
-            rows.push([dt, w, `D${p.day} ${p.short}`, `"${ex.name}"`, idx + 1, s.w, s.r, s.rir, e1rm]);
+            const stype = idx < topN ? 'Top' : 'BackOff';
+            rows.push([dt, w, `D${p.day} ${p.short}`, `"${ex.name}"`, idx + 1, stype, s.w, s.r, s.rir, e1rm]);
           });
         });
       });
