@@ -1153,7 +1153,7 @@
         <div class="brand-dot"></div>
         <div>
           <div class="brand-title">Hypertrophy Tracker</div>
-          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v6 1RM Graphs</div>
+          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v7 Weekly 1RM</div>
         </div>
       </div>
       <div class="header-actions">
@@ -1419,21 +1419,21 @@
     { group: 'Calves (Straight-Knee)', sets: 4.0, role: 'Maintain', detail: '4 straight-knee sets', color: '#64748b' }
   ];
 
-  // Exact 13 Basic-Fit Amsterdam machines from workout.xlsx (history ready for full 2022–2026 series)
+  // Exact 13 Basic-Fit Amsterdam machines from workout.xlsx (strict apples-to-apples machine mapping)
   const EXCEL_BENCHMARKS = [
-    { key: 'flatpress',  label: 'Chest Press (Flat)',      slots: [{ day: 4, id: 'd4_flatpress' }],                         nov26: 105, peak: 120, history: [{ date: '2026-11-15', val: 105, src: 'Excel' }] },
-    { key: 'butterfly',  label: 'Butterfly (Pec Deck)',    slots: [{ day: 1, id: 'd1_butterfly' }],                         nov26: 147, peak: 174, history: [{ date: '2026-11-15', val: 147, src: 'Excel' }] },
-    { key: 'latraise',   label: 'Seitenhebengerät',        slots: [{ day: 1, id: 'd1_latraise' }],                          nov26: 87,  peak: 97,  history: [{ date: '2026-11-15', val: 87,  src: 'Excel' }] },
-    { key: 'pushdown',   label: 'Trizeps-Strecker (Seil)', slots: [{ day: 1, id: 'd1_pushdown' }],                          nov26: 80,  peak: 90,  history: [{ date: '2026-11-15', val: 80,  src: 'Excel' }] },
-    { key: 'abs',        label: 'Bauchmaschine',           slots: [{ day: 1, id: 'd1_abs' }],                               nov26: 69,  peak: 73,  history: [{ date: '2026-11-15', val: 69,  src: 'Excel' }] },
-    { key: 'latpull',    label: 'Latzug-Maschine',         slots: [{ day: 2, id: 'd2_latpull' }, { day: 5, id: 'd5_widepull' }], nov26: 102, peak: 117, history: [{ date: '2026-11-15', val: 102, src: 'Excel' }] },
-    { key: 'row',        label: 'Rudermaschine',           slots: [{ day: 2, id: 'd2_row' }, { day: 5, id: 'd5_widerow' }],      nov26: 117, peak: 128, history: [{ date: '2026-11-15', val: 117, src: 'Excel' }] },
-    { key: 'revfly',     label: 'Reverse Butterfly',       slots: [{ day: 2, id: 'd2_revfly' }, { day: 5, id: 'd5_revfly2' }],   nov26: 87,  peak: 100, history: [{ date: '2026-11-15', val: 87,  src: 'Excel' }] },
-    { key: 'preacher',   label: 'Bizeps-Curl Maschine',    slots: [{ day: 5, id: 'd5_preacher' }],                          nov26: 81,  peak: 86,  history: [{ date: '2026-11-15', val: 81,  src: 'Excel' }] },
-    { key: 'legpress',   label: 'Beinpresse',              slots: [{ day: 6, id: 'd6_legpress' }],                          nov26: 185, peak: 239, history: [{ date: '2026-11-15', val: 185, src: 'Excel' }] },
-    { key: 'legext',     label: 'Bein-Extension',          slots: [{ day: 6, id: 'd6_legext' }],                            nov26: 132, peak: 147, history: [{ date: '2026-11-15', val: 132, src: 'Excel' }] },
-    { key: 'legcurl',    label: 'Leg-Curl (Seated)',       slots: [{ day: 6, id: 'd6_legcurl' }],                           nov26: 72,  peak: 113, history: [{ date: '2026-11-15', val: 72,  src: 'Excel' }] },
-    { key: 'calves',     label: 'Wadenpresse',             slots: [{ day: 6, id: 'd6_calves' }],                            nov26: 267, peak: 267, history: [{ date: '2026-11-15', val: 267, src: 'Excel' }] }
+    { key: 'flatpress',  label: 'Chest Press (Flat)',      slots: [{ day: 4, id: 'd4_flatpress' }],                       nov26: 105, peak: 120 },
+    { key: 'butterfly',  label: 'Butterfly (Pec Deck)',    slots: [{ day: 1, id: 'd1_butterfly' }],                       nov26: 147, peak: 174 },
+    { key: 'latraise',   label: 'Seitenhebengerät',        slots: [{ day: 1, id: 'd1_latraise' }],                        nov26: 87,  peak: 97  },
+    { key: 'pushdown',   label: 'Trizeps-Strecker (Seil)', slots: [{ day: 1, id: 'd1_pushdown' }],                        nov26: 80,  peak: 90  },
+    { key: 'abs',        label: 'Bauchmaschine',           slots: [{ day: 1, id: 'd1_abs' }],                             nov26: 69,  peak: 73  },
+    { key: 'latpull',    label: 'Latzug-Maschine',         slots: [{ day: 2, id: 'd2_latpull' }],                         nov26: 102, peak: 117 },
+    { key: 'row',        label: 'Rudermaschine',           slots: [{ day: 2, id: 'd2_row' }],                             nov26: 117, peak: 128 },
+    { key: 'revfly',     label: 'Reverse Butterfly',       slots: [{ day: 2, id: 'd2_revfly' }, { day: 5, id: 'd5_revfly2' }], nov26: 87, peak: 100 },
+    { key: 'preacher',   label: 'Bizeps-Curl Maschine',    slots: [{ day: 5, id: 'd5_preacher' }],                        nov26: 81,  peak: 86  },
+    { key: 'legpress',   label: 'Beinpresse',              slots: [{ day: 6, id: 'd6_legpress' }],                        nov26: 185, peak: 239 },
+    { key: 'legext',     label: 'Bein-Extension',          slots: [{ day: 6, id: 'd6_legext' }],                          nov26: 132, peak: 147 },
+    { key: 'legcurl',    label: 'Leg-Curl (Seated)',       slots: [{ day: 6, id: 'd6_legcurl' }],                         nov26: 72,  peak: 113 },
+    { key: 'calves',     label: 'Wadenpresse',             slots: [{ day: 6, id: 'd6_calves' }],                          nov26: 267, peak: 267 }
   ];
 
   const REST_CHECKLIST = [
@@ -2304,49 +2304,44 @@
   function getBenchmarkSeries(bm) {
     const byDate = new Map();
 
-    // 1. Built-in historical points (e.g., Excel history)
-    (bm.history || []).forEach(pt => {
+    // 1. Imported private Excel history (stored locally in state.excelHistory[bm.key])
+    const imported = (state.excelHistory && Array.isArray(state.excelHistory[bm.key])) ? state.excelHistory[bm.key] : [];
+    imported.forEach(pt => {
       if (!pt || !pt.date || !(Number(pt.val) > 0)) return;
+      const val = Number(pt.val);
       const existing = byDate.get(pt.date);
-      if (!existing || Number(pt.val) > existing.val) {
-        byDate.set(pt.date, { date: pt.date, val: Number(pt.val), src: pt.src || 'Excel', isApp: false });
+      if (!existing || val > existing.val) {
+        byDate.set(pt.date, { date: pt.date, val, src: pt.src || 'Excel', isApp: false });
       }
     });
 
-    // 2. Optional user-imported historical points stored in state.excelHistory[bm.key]
-    const extra = (state.excelHistory && Array.isArray(state.excelHistory[bm.key])) ? state.excelHistory[bm.key] : [];
-    extra.forEach(pt => {
-      if (!pt || !pt.date || !(Number(pt.val) > 0)) return;
-      const existing = byDate.get(pt.date);
-      if (!existing || Number(pt.val) > existing.val) {
-        byDate.set(pt.date, { date: pt.date, val: Number(pt.val), src: pt.src || 'Excel', isApp: false });
-      }
-    });
-
-    // 3. Live PWA logged sessions (RIR-adjusted Best-Set 1RM per session date)
+    // 2. Live PWA logged sessions: strictly 1 BEST RIR-adjusted 1RM per Week across matching slots
     for (let w = 1; w <= 16; w++) {
+      let weekBestVal = 0;
+      let weekBestDate = null;
+
       bm.slots.forEach(slot => {
         const entry = state.logs[logKey(w, slot.day, slot.id)];
         if (!entry || !Array.isArray(entry.sets)) return;
-        const doneSets = entry.sets.filter(s => s.done);
-        if (!doneSets.length) return;
-
-        // Group completed sets by ISO date (fallback to today if timestamp missing)
-        const sessionDates = new Map();
-        doneSets.forEach(s => {
-          const dt = (s.ts && typeof s.ts === 'string' && s.ts.length >= 10) ? s.ts.slice(0, 10) : formatDateISO();
+        entry.sets.forEach(s => {
+          if (!s || !s.done) return;
           const e1 = calcE1RM(s.w, s.r, s.rir ?? 0);
-          if (e1 > (sessionDates.get(dt) || 0)) sessionDates.set(dt, e1);
-        });
-
-        sessionDates.forEach((val, dt) => {
-          const rounded = Number(val.toFixed(1));
-          const existing = byDate.get(dt);
-          if (!existing || !existing.isApp || rounded > existing.val) {
-            byDate.set(dt, { date: dt, val: rounded, src: `App W${w}`, isApp: true });
+          if (e1 > weekBestVal) {
+            weekBestVal = e1;
+            weekBestDate = (s.ts && typeof s.ts === 'string' && s.ts.length >= 10)
+              ? s.ts.slice(0, 10)
+              : formatDateISO();
           }
         });
       });
+
+      if (weekBestVal > 0 && weekBestDate) {
+        const rounded = Number(weekBestVal.toFixed(1));
+        const existing = byDate.get(weekBestDate);
+        if (!existing || !existing.isApp || rounded > existing.val) {
+          byDate.set(weekBestDate, { date: weekBestDate, val: rounded, src: `App W${w} (Best)`, isApp: true, week: w });
+        }
+      }
     }
 
     return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
@@ -2388,7 +2383,7 @@
     const plotH = H - padT - padB;
 
     const vals = pts.map(p => p.val);
-    const peakRef = bm.peak || 0;
+    const peakRef = Math.round(Math.max(bm.peak || 0, ...fullSeries.map(p => p.val)));
     const rawMin = Math.min(...vals);
     const rawMax = Math.max(...vals, peakRef > 0 ? peakRef : 0);
     const spread = Math.max(8, rawMax - rawMin);
@@ -2491,7 +2486,7 @@
           ${hasExcelHistory ? `<span style="margin-right:10px;"><span class="legend-dot" style="background:var(--cyan);"></span>Excel</span>` : ''}
           ${hasAppLogs ? `<span><span class="legend-dot" style="background:var(--emerald);"></span>App (RIR-Adj)</span>` : ''}
         </div>
-        <span>${pts.length} point${pts.length === 1 ? '' : 's'} • Tap dot to inspect</span>
+        <span>${pts.length} pt${pts.length === 1 ? '' : 's'} (1/wk) • Tap dot</span>
       </div>
     `;
   }
@@ -2537,33 +2532,25 @@
       }
     }
 
-    // Build RIR-adjusted Best-Set 1RM table across all 13 matching workout.xlsx machines
+    // Build RIR-adjusted Weekly-Best 1RM table (100% synced with Graph latest point)
     const tracked = EXCEL_BENCHMARKS.map(bm => {
-      let latestE1RM = null;
-      let latestWk = null;
-      for (let w = 16; w >= 1; w--) {
-        let weekBest = 0;
-        bm.slots.forEach(slot => {
-          const entry = state.logs[logKey(w, slot.day, slot.id)];
-          if (entry && entry.sets && entry.sets.some(s => s.done)) {
-            const b = Math.max(...entry.sets.filter(s => s.done).map(s => calcE1RM(s.w, s.r, s.rir ?? 0)));
-            if (b > weekBest) weekBest = b;
-          }
-        });
-        if (weekBest > 0) {
-          latestE1RM = weekBest;
-          latestWk = w;
-          break;
-        }
-      }
-      const curVal = latestE1RM || bm.nov26 || 0;
-      const pctPeak = Math.round((curVal / bm.peak) * 100);
+      const series = getBenchmarkSeries(bm);
+      const appPts = series.filter(p => p.isApp);
+      const excelPts = series.filter(p => !p.isApp);
+      const latestApp = appPts.length ? appPts[appPts.length - 1] : null;
+      const latestExcel = excelPts.length ? excelPts[excelPts.length - 1] : null;
+
+      const curVal = latestApp ? latestApp.val : (latestExcel ? latestExcel.val : (bm.nov26 || 0));
+      const allPeak = Math.max(bm.peak || 0, ...series.map(p => p.val));
+      const pctPeak = allPeak > 0 ? Math.round((curVal / allPeak) * 100) : 0;
+
       return {
         name: bm.label,
-        nov26: bm.nov26,
-        cur: latestE1RM,
-        wk: latestWk,
-        peak: bm.peak,
+        cur: latestApp ? latestApp.val : null,
+        wk: latestApp ? latestApp.week : null,
+        fallbackVal: latestExcel ? latestExcel.val : bm.nov26,
+        fallbackTag: latestExcel ? fmtShortDate(latestExcel.date) : 'Nov',
+        peak: Math.round(allPeak),
         pct: pctPeak
       };
     });
@@ -2628,7 +2615,7 @@
 
         ${strengthViewMode === 'table' ? `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 0 8px;flex-wrap:wrap;">
-            <span style="font-size:11px;color:var(--muted);">Tap any lift to view 1RM graph • Epley (R+RIR)</span>
+            <span style="font-size:11px;color:var(--muted);">Weekly best set • Tap lift for graph</span>
             <button class="mini-btn" id="copyExcel1rmBtn" style="padding:4px 8px;font-size:11px;">Copy for Excel</button>
           </div>
           <table class="data-table">
@@ -2644,7 +2631,7 @@
               ${tracked.map((t, idx) => `
                 <tr class="clickable-row" data-bm-idx="${idx}">
                   <td style="font-weight:600;">${t.name}</td>
-                  <td class="num">${t.cur ? `<strong>${t.cur.toFixed(1)}</strong> <span style="color:var(--dim);">W${t.wk}</span>` : `<span style="color:var(--muted);">${t.nov26} (Nov)</span>`}</td>
+                  <td class="num">${t.cur ? `<strong>${t.cur.toFixed(1)}</strong> <span style="color:var(--dim);">W${t.wk}</span>` : `<span style="color:var(--muted);">${t.fallbackVal} (${t.fallbackTag})</span>`}</td>
                   <td class="num" style="color:var(--muted);">${t.peak}</td>
                   <td class="num" style="font-weight:800;color:${t.pct >= 100 ? 'var(--emerald)' : (t.pct >= 88 ? 'var(--cyan)' : 'var(--amber)')};">${t.pct}%<span class="row-chev">›</span></td>
                 </tr>
@@ -2977,7 +2964,7 @@
     }
     const el = document.getElementById('pwaStatusBadges');
     el.innerHTML = `
-      <span class="badge badge-amber">v6 Top/BO • 1RM Graphs</span>
+      <span class="badge badge-amber">v7 Top/BO • Weekly-Best 1RM</span>
       <span class="badge ${isStandalone ? 'badge-emerald' : 'badge-amber'}">${isStandalone ? 'Installed Home Screen App' : 'Safari Tab (Add to Home Screen)'}</span>
       <span class="badge ${swActive ? 'badge-emerald' : 'badge-muted'}">${swActive ? 'Offline Cache Ready' : 'Online Mode'}</span>
       <span class="badge ${persisted ? 'badge-emerald' : 'badge-cyan'}">${persisted ? 'Persistent Storage Granted' : 'LocalStorage Active'}</span>
