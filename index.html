@@ -1024,7 +1024,7 @@
         <div class="brand-dot"></div>
         <div>
           <div class="brand-title">Hypertrophy Tracker</div>
-          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v4 Top/BO</div>
+          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v5 RIR-1RM</div>
         </div>
       </div>
       <div class="header-actions">
@@ -1290,6 +1290,23 @@
     { group: 'Calves (Straight-Knee)', sets: 4.0, role: 'Maintain', detail: '4 straight-knee sets', color: '#64748b' }
   ];
 
+  // Exact 13 Basic-Fit Amsterdam machines from workout.xlsx
+  const EXCEL_BENCHMARKS = [
+    { label: 'Chest Press (Flat)',       slots: [{ day: 4, id: 'd4_flatpress' }],                       nov26: 105, peak: 120 },
+    { label: 'Butterfly (Pec Deck)',     slots: [{ day: 1, id: 'd1_butterfly' }],                       nov26: 147, peak: 174 },
+    { label: 'Seitenhebengerät',         slots: [{ day: 1, id: 'd1_latraise' }],                        nov26: 87,  peak: 97  },
+    { label: 'Trizeps-Strecker (Seil)',  slots: [{ day: 1, id: 'd1_pushdown' }],                        nov26: 80,  peak: 90  },
+    { label: 'Bauchmaschine',            slots: [{ day: 1, id: 'd1_abs' }],                             nov26: 69,  peak: 73  },
+    { label: 'Latzug-Maschine',          slots: [{ day: 2, id: 'd2_latpull' }, { day: 5, id: 'd5_widepull' }], nov26: 102, peak: 117 },
+    { label: 'Rudermaschine',            slots: [{ day: 2, id: 'd2_row' }, { day: 5, id: 'd5_widerow' }],      nov26: 117, peak: 128 },
+    { label: 'Reverse Butterfly',        slots: [{ day: 2, id: 'd2_revfly' }, { day: 5, id: 'd5_revfly2' }],   nov26: 87,  peak: 100 },
+    { label: 'Bizeps-Curl Maschine',     slots: [{ day: 5, id: 'd5_preacher' }],                        nov26: 81,  peak: 86  },
+    { label: 'Beinpresse',               slots: [{ day: 6, id: 'd6_legpress' }],                        nov26: 185, peak: 239 },
+    { label: 'Bein-Extension',           slots: [{ day: 6, id: 'd6_legext' }],                          nov26: 132, peak: 147 },
+    { label: 'Leg-Curl (Seated)',        slots: [{ day: 6, id: 'd6_legcurl' }],                         nov26: 72,  peak: 113 },
+    { label: 'Wadenpresse',              slots: [{ day: 6, id: 'd6_calves' }],                          nov26: 267, peak: 267 }
+  ];
+
   const REST_CHECKLIST = [
     { id: 'sleep', title: '7.5–8.5h Consistent Sleep', sub: 'Protects recovery & nutrient partitioning' },
     { id: 'protein', title: '115–145 g Daily Protein', sub: 'Across 2–4 flexible meals (1.7–2.2 g/kg)' },
@@ -1392,10 +1409,22 @@
     return Math.round(val * inv) / inv;
   }
 
-  function calcE1RM(w, r) {
-    if (!w || w <= 0 || !r || r <= 0) return 0;
-    if (r === 1) return w;
-    return w * (1 + r / 30);
+  function calcRawE1RM(w, r) {
+    const weight = Number(w) || 0;
+    const reps = Number(r) || 0;
+    if (weight <= 0 || reps <= 0) return 0;
+    if (reps <= 1) return weight;
+    return weight * (1 + reps / 30);
+  }
+
+  function calcE1RM(w, r, rir = 0) {
+    const weight = Number(w) || 0;
+    const reps = Number(r) || 0;
+    const reserve = Math.max(0, Number(rir) || 0);
+    if (weight <= 0 || reps <= 0) return 0;
+    const effReps = reps + reserve;
+    if (effReps <= 1) return weight;
+    return weight * (1 + effReps / 30);
   }
 
   function fmtNum(n) {
@@ -1901,8 +1930,8 @@
       const boN = Math.max(0, ex.sets - topN);
       const curOutcome = doneList.length >= topN ? computeProgression(sets, ex) : null;
       const bestE1RM = doneList.length
-        ? Math.max(...doneList.map(s => calcE1RM(Number(s.w), Number(s.r))))
-        : calcE1RM(Number(sets[0].w), Number(sets[0].r));
+        ? Math.max(...doneList.map(s => calcE1RM(s.w, s.r, s.rir ?? ex.rir)))
+        : calcE1RM(sets[0].w, sets[0].r, sets[0].rir ?? ex.rir);
 
       let peakHtml = '';
       if (ex.peak && bestE1RM > 0) {
@@ -2012,7 +2041,7 @@
 
           <div class="ex-footer">
             <div class="e1rm-pill">
-              ${doneList.length ? 'Session' : 'Est.'} e1RM: <strong>${bestE1RM > 0 ? bestE1RM.toFixed(1) + ' kg' : 'BW'}</strong>${peakHtml}
+              ${doneList.length ? 'Best' : 'Est.'} 1RM (RIR-adj): <strong>${bestE1RM > 0 ? bestE1RM.toFixed(1) + ' kg' : 'BW'}</strong>${peakHtml}
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${hasUncheckedBo && Number(sets[0].w) > 0 ? `<button class="mini-btn" data-action="sync-bo" data-ex="${ex.id}">↺ BO −${dropPct}%</button>` : ''}
@@ -2169,38 +2198,35 @@
       }
     }
 
-    // Build e1RM table across tracked machines with Basic Fit Amsterdam peaks
-    const tracked = [];
-    const seenNames = new Set();
-    PLAN.forEach(p => {
-      p.exercises.forEach(ex => {
-        if (!ex.peak || seenNames.has(ex.name)) return;
-        seenNames.add(ex.name);
-        // Find latest logged best e1RM across all weeks
-        let latestE1RM = null;
-        let latestWk = null;
-        for (let w = 16; w >= 1; w--) {
-          const entry = state.logs[logKey(w, p.day, ex.id)];
+    // Build RIR-adjusted Best-Set 1RM table across all 13 matching workout.xlsx machines
+    const tracked = EXCEL_BENCHMARKS.map(bm => {
+      let latestE1RM = null;
+      let latestWk = null;
+      for (let w = 16; w >= 1; w--) {
+        let weekBest = 0;
+        bm.slots.forEach(slot => {
+          const entry = state.logs[logKey(w, slot.day, slot.id)];
           if (entry && entry.sets && entry.sets.some(s => s.done)) {
-            const best = Math.max(...entry.sets.filter(s => s.done).map(s => calcE1RM(Number(s.w), Number(s.r))));
-            if (best > 0) {
-              latestE1RM = best;
-              latestWk = w;
-              break;
-            }
+            const b = Math.max(...entry.sets.filter(s => s.done).map(s => calcE1RM(s.w, s.r, s.rir ?? 0)));
+            if (b > weekBest) weekBest = b;
           }
-        }
-        const curVal = latestE1RM || ex.nov26 || 0;
-        const pctPeak = Math.round((curVal / ex.peak) * 100);
-        tracked.push({
-          name: ex.name.split('(')[0].trim(),
-          nov26: ex.nov26,
-          cur: latestE1RM,
-          wk: latestWk,
-          peak: ex.peak,
-          pct: pctPeak
         });
-      });
+        if (weekBest > 0) {
+          latestE1RM = weekBest;
+          latestWk = w;
+          break;
+        }
+      }
+      const curVal = latestE1RM || bm.nov26 || 0;
+      const pctPeak = Math.round((curVal / bm.peak) * 100);
+      return {
+        name: bm.label,
+        nov26: bm.nov26,
+        cur: latestE1RM,
+        wk: latestWk,
+        peak: bm.peak,
+        pct: pctPeak
+      };
     });
 
     const recentWList = [...sortedW].reverse().slice(0, 7);
@@ -2252,14 +2278,17 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Strength e1RM vs. All-Time Peak</span>
-          <span style="font-size:11px;color:var(--muted);font-weight:600;">Basic Fit Ams</span>
+          <span>Excel 1RM (RIR-Adj) vs. Peak</span>
+          <button class="mini-btn" id="copyExcel1rmBtn">Copy for Excel</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin:-4px 0 8px;">
+          Best completed set per lift • Epley <code>W × (1 + (R + RIR) / 30)</code>
         </div>
         <table class="data-table">
           <thead>
             <tr>
-              <th>Lift</th>
-              <th class="num">Now / Wk</th>
+              <th>Basic-Fit Lift</th>
+              <th class="num">1RM / Wk</th>
               <th class="num">Peak</th>
               <th class="num">%</th>
             </tr>
@@ -2268,7 +2297,7 @@
             ${tracked.map(t => `
               <tr>
                 <td style="font-weight:600;">${t.name}</td>
-                <td class="num">${t.cur ? `<strong>${t.cur.toFixed(0)}</strong> <span style="color:var(--dim);">W${t.wk}</span>` : `<span style="color:var(--muted);">${t.nov26} (Nov)</span>`}</td>
+                <td class="num">${t.cur ? `<strong>${t.cur.toFixed(1)}</strong> <span style="color:var(--dim);">W${t.wk}</span>` : `<span style="color:var(--muted);">${t.nov26} (Nov)</span>`}</td>
                 <td class="num" style="color:var(--muted);">${t.peak}</td>
                 <td class="num" style="font-weight:800;color:${t.pct >= 100 ? 'var(--emerald)' : (t.pct >= 88 ? 'var(--cyan)' : 'var(--amber)')};">${t.pct}%</td>
               </tr>
@@ -2469,8 +2498,41 @@
     renderAll();
   });
 
-  // Progress bodyweight actions
-  document.getElementById('view-progress').addEventListener('click', (e) => {
+  // Progress bodyweight & Excel 1RM copy actions
+  document.getElementById('view-progress').addEventListener('click', async (e) => {
+    if (e.target.id === 'copyExcel1rmBtn') {
+      const lines = ['Exercise\tRIR_Adj_1RM_kg\tWeek\tNov26_kg\tPeak_kg'];
+      EXCEL_BENCHMARKS.forEach(bm => {
+        let bestVal = null;
+        let bestWk = '';
+        for (let w = 16; w >= 1; w--) {
+          let weekBest = 0;
+          bm.slots.forEach(slot => {
+            const entry = state.logs[logKey(w, slot.day, slot.id)];
+            if (entry && entry.sets && entry.sets.some(s => s.done)) {
+              const b = Math.max(...entry.sets.filter(s => s.done).map(s => calcE1RM(s.w, s.r, s.rir ?? 0)));
+              if (b > weekBest) weekBest = b;
+            }
+          });
+          if (weekBest > 0) {
+            bestVal = weekBest.toFixed(1);
+            bestWk = `W${w}`;
+            break;
+          }
+        }
+        lines.push(`${bm.label}\t${bestVal || ''}\t${bestWk}\t${bm.nov26}\t${bm.peak}`);
+      });
+      const text = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Excel 1RM table copied!');
+      } catch (err) {
+        downloadFile(`excel-1rm-${formatDateISO()}.tsv`, text, 'text/tab-separated-values;charset=utf-8;');
+        showToast('Excel 1RM file downloaded');
+      }
+      return;
+    }
+
     if (e.target.id === 'addBwBtn') {
       const date = document.getElementById('bwDateInput').value || formatDateISO();
       const kg = parseFloat(document.getElementById('bwKgInput').value);
@@ -2515,7 +2577,7 @@
     }
     const el = document.getElementById('pwaStatusBadges');
     el.innerHTML = `
-      <span class="badge badge-amber">v4 Top/BO • 1 kg steps</span>
+      <span class="badge badge-amber">v5 Top/BO • RIR-Adj 1RM</span>
       <span class="badge ${isStandalone ? 'badge-emerald' : 'badge-amber'}">${isStandalone ? 'Installed Home Screen App' : 'Safari Tab (Add to Home Screen)'}</span>
       <span class="badge ${swActive ? 'badge-emerald' : 'badge-muted'}">${swActive ? 'Offline Cache Ready' : 'Online Mode'}</span>
       <span class="badge ${persisted ? 'badge-emerald' : 'badge-cyan'}">${persisted ? 'Persistent Storage Granted' : 'LocalStorage Active'}</span>
@@ -2642,7 +2704,7 @@
   });
 
   document.getElementById('exportCsvBtn').addEventListener('click', () => {
-    const rows = [['Date', 'Week', 'Day', 'Exercise', 'Set', 'Type', 'Weight_kg', 'Reps', 'RIR', 'Epley_e1RM']];
+    const rows = [['Date', 'Week', 'Day', 'Exercise', 'Set', 'Type', 'Weight_kg', 'Reps', 'RIR', 'Raw_e1RM', 'RIR_Adj_e1RM']];
     for (let w = 1; w <= 16; w++) {
       PLAN.forEach(p => {
         p.exercises.forEach(ex => {
@@ -2652,9 +2714,10 @@
           entry.sets.forEach((s, idx) => {
             if (!s.done) return;
             const dt = s.ts ? s.ts.slice(0, 10) : '';
-            const e1rm = calcE1RM(Number(s.w), Number(s.r)).toFixed(1);
+            const raw1rm = calcRawE1RM(s.w, s.r).toFixed(1);
+            const adj1rm = calcE1RM(s.w, s.r, s.rir ?? ex.rir).toFixed(1);
             const stype = idx < topN ? 'Top' : 'BackOff';
-            rows.push([dt, w, `D${p.day} ${p.short}`, `"${ex.name}"`, idx + 1, stype, s.w, s.r, s.rir, e1rm]);
+            rows.push([dt, w, `D${p.day} ${p.short}`, `"${ex.name}"`, idx + 1, stype, s.w, s.r, s.rir, raw1rm, adj1rm]);
           });
         });
       });
