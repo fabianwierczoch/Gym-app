@@ -936,6 +936,135 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .data-table tbody tr.clickable-row {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .data-table tbody tr.clickable-row:active {
+      background: var(--surface-3);
+    }
+
+    .row-chev {
+      color: var(--dim);
+      font-size: 13px;
+      margin-left: 4px;
+      font-weight: 700;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--emerald);
+      color: #042418;
+    }
+
+    .graph-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lift-select {
+      flex: 1 1 150px;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .range-pills {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .range-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .range-btn.active {
+      background: var(--emerald-dim);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .chart-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .chart-shell {
+      background: #0d1420;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px 4px;
+      margin-bottom: 10px;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      padding: 0 2px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
     /* Modal Sheet */
     .modal-backdrop {
       position: fixed;
@@ -1024,7 +1153,7 @@
         <div class="brand-dot"></div>
         <div>
           <div class="brand-title">Hypertrophy Tracker</div>
-          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v5 RIR-1RM</div>
+          <div class="brand-sub" id="headerSubtitle">5-Day Natural Split • v6 1RM Graphs</div>
         </div>
       </div>
       <div class="header-actions">
@@ -1290,21 +1419,21 @@
     { group: 'Calves (Straight-Knee)', sets: 4.0, role: 'Maintain', detail: '4 straight-knee sets', color: '#64748b' }
   ];
 
-  // Exact 13 Basic-Fit Amsterdam machines from workout.xlsx
+  // Exact 13 Basic-Fit Amsterdam machines from workout.xlsx (history ready for full 2022–2026 series)
   const EXCEL_BENCHMARKS = [
-    { label: 'Chest Press (Flat)',       slots: [{ day: 4, id: 'd4_flatpress' }],                       nov26: 105, peak: 120 },
-    { label: 'Butterfly (Pec Deck)',     slots: [{ day: 1, id: 'd1_butterfly' }],                       nov26: 147, peak: 174 },
-    { label: 'Seitenhebengerät',         slots: [{ day: 1, id: 'd1_latraise' }],                        nov26: 87,  peak: 97  },
-    { label: 'Trizeps-Strecker (Seil)',  slots: [{ day: 1, id: 'd1_pushdown' }],                        nov26: 80,  peak: 90  },
-    { label: 'Bauchmaschine',            slots: [{ day: 1, id: 'd1_abs' }],                             nov26: 69,  peak: 73  },
-    { label: 'Latzug-Maschine',          slots: [{ day: 2, id: 'd2_latpull' }, { day: 5, id: 'd5_widepull' }], nov26: 102, peak: 117 },
-    { label: 'Rudermaschine',            slots: [{ day: 2, id: 'd2_row' }, { day: 5, id: 'd5_widerow' }],      nov26: 117, peak: 128 },
-    { label: 'Reverse Butterfly',        slots: [{ day: 2, id: 'd2_revfly' }, { day: 5, id: 'd5_revfly2' }],   nov26: 87,  peak: 100 },
-    { label: 'Bizeps-Curl Maschine',     slots: [{ day: 5, id: 'd5_preacher' }],                        nov26: 81,  peak: 86  },
-    { label: 'Beinpresse',               slots: [{ day: 6, id: 'd6_legpress' }],                        nov26: 185, peak: 239 },
-    { label: 'Bein-Extension',           slots: [{ day: 6, id: 'd6_legext' }],                          nov26: 132, peak: 147 },
-    { label: 'Leg-Curl (Seated)',        slots: [{ day: 6, id: 'd6_legcurl' }],                         nov26: 72,  peak: 113 },
-    { label: 'Wadenpresse',              slots: [{ day: 6, id: 'd6_calves' }],                          nov26: 267, peak: 267 }
+    { key: 'flatpress',  label: 'Chest Press (Flat)',      slots: [{ day: 4, id: 'd4_flatpress' }],                         nov26: 105, peak: 120, history: [{ date: '2026-11-15', val: 105, src: 'Excel' }] },
+    { key: 'butterfly',  label: 'Butterfly (Pec Deck)',    slots: [{ day: 1, id: 'd1_butterfly' }],                         nov26: 147, peak: 174, history: [{ date: '2026-11-15', val: 147, src: 'Excel' }] },
+    { key: 'latraise',   label: 'Seitenhebengerät',        slots: [{ day: 1, id: 'd1_latraise' }],                          nov26: 87,  peak: 97,  history: [{ date: '2026-11-15', val: 87,  src: 'Excel' }] },
+    { key: 'pushdown',   label: 'Trizeps-Strecker (Seil)', slots: [{ day: 1, id: 'd1_pushdown' }],                          nov26: 80,  peak: 90,  history: [{ date: '2026-11-15', val: 80,  src: 'Excel' }] },
+    { key: 'abs',        label: 'Bauchmaschine',           slots: [{ day: 1, id: 'd1_abs' }],                               nov26: 69,  peak: 73,  history: [{ date: '2026-11-15', val: 69,  src: 'Excel' }] },
+    { key: 'latpull',    label: 'Latzug-Maschine',         slots: [{ day: 2, id: 'd2_latpull' }, { day: 5, id: 'd5_widepull' }], nov26: 102, peak: 117, history: [{ date: '2026-11-15', val: 102, src: 'Excel' }] },
+    { key: 'row',        label: 'Rudermaschine',           slots: [{ day: 2, id: 'd2_row' }, { day: 5, id: 'd5_widerow' }],      nov26: 117, peak: 128, history: [{ date: '2026-11-15', val: 117, src: 'Excel' }] },
+    { key: 'revfly',     label: 'Reverse Butterfly',       slots: [{ day: 2, id: 'd2_revfly' }, { day: 5, id: 'd5_revfly2' }],   nov26: 87,  peak: 100, history: [{ date: '2026-11-15', val: 87,  src: 'Excel' }] },
+    { key: 'preacher',   label: 'Bizeps-Curl Maschine',    slots: [{ day: 5, id: 'd5_preacher' }],                          nov26: 81,  peak: 86,  history: [{ date: '2026-11-15', val: 81,  src: 'Excel' }] },
+    { key: 'legpress',   label: 'Beinpresse',              slots: [{ day: 6, id: 'd6_legpress' }],                          nov26: 185, peak: 239, history: [{ date: '2026-11-15', val: 185, src: 'Excel' }] },
+    { key: 'legext',     label: 'Bein-Extension',          slots: [{ day: 6, id: 'd6_legext' }],                            nov26: 132, peak: 147, history: [{ date: '2026-11-15', val: 132, src: 'Excel' }] },
+    { key: 'legcurl',    label: 'Leg-Curl (Seated)',       slots: [{ day: 6, id: 'd6_legcurl' }],                           nov26: 72,  peak: 113, history: [{ date: '2026-11-15', val: 72,  src: 'Excel' }] },
+    { key: 'calves',     label: 'Wadenpresse',             slots: [{ day: 6, id: 'd6_calves' }],                            nov26: 267, peak: 267, history: [{ date: '2026-11-15', val: 267, src: 'Excel' }] }
   ];
 
   const REST_CHECKLIST = [
@@ -1331,7 +1460,8 @@
       restChecks: {},   // "w1_d3": { sleep: true, ... }
       weights: [
         { date: '2026-12-08', kg: 68.3 }
-      ]
+      ],
+      excelHistory: {}
     };
   }
 
@@ -1346,7 +1476,8 @@
         settings: { ...base.settings, ...(parsed.settings || {}) },
         logs: parsed.logs || {},
         restChecks: parsed.restChecks || {},
-        weights: Array.isArray(parsed.weights) && parsed.weights.length ? parsed.weights : base.weights
+        weights: Array.isArray(parsed.weights) && parsed.weights.length ? parsed.weights : base.weights,
+        excelHistory: (parsed.excelHistory && typeof parsed.excelHistory === 'object') ? parsed.excelHistory : {}
       };
     } catch (e) {
       return defaultState();
@@ -1356,6 +1487,10 @@
   let state = loadState();
   let activeTab = 'today';
   let selectedDay = getTodayPlanDay();
+  let strengthViewMode = 'table'; // 'table' | 'graph'
+  let selectedBenchmarkIdx = 0;
+  let strengthLookback = '1y';    // '1y' | '2y' | 'all'
+  let selectedPointIdx = null;
   let audioCtx = null;
   let timerInterval = null;
   let timerState = loadTimer();
@@ -2157,6 +2292,210 @@
     `;
   }
 
+  function fmtShortDate(iso) {
+    if (!iso || iso.length < 7) return iso || '';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const parts = iso.split('-');
+    const y = parts[0].slice(2);
+    const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+    return `${months[mIdx]} '${y}`;
+  }
+
+  function getBenchmarkSeries(bm) {
+    const byDate = new Map();
+
+    // 1. Built-in historical points (e.g., Excel history)
+    (bm.history || []).forEach(pt => {
+      if (!pt || !pt.date || !(Number(pt.val) > 0)) return;
+      const existing = byDate.get(pt.date);
+      if (!existing || Number(pt.val) > existing.val) {
+        byDate.set(pt.date, { date: pt.date, val: Number(pt.val), src: pt.src || 'Excel', isApp: false });
+      }
+    });
+
+    // 2. Optional user-imported historical points stored in state.excelHistory[bm.key]
+    const extra = (state.excelHistory && Array.isArray(state.excelHistory[bm.key])) ? state.excelHistory[bm.key] : [];
+    extra.forEach(pt => {
+      if (!pt || !pt.date || !(Number(pt.val) > 0)) return;
+      const existing = byDate.get(pt.date);
+      if (!existing || Number(pt.val) > existing.val) {
+        byDate.set(pt.date, { date: pt.date, val: Number(pt.val), src: pt.src || 'Excel', isApp: false });
+      }
+    });
+
+    // 3. Live PWA logged sessions (RIR-adjusted Best-Set 1RM per session date)
+    for (let w = 1; w <= 16; w++) {
+      bm.slots.forEach(slot => {
+        const entry = state.logs[logKey(w, slot.day, slot.id)];
+        if (!entry || !Array.isArray(entry.sets)) return;
+        const doneSets = entry.sets.filter(s => s.done);
+        if (!doneSets.length) return;
+
+        // Group completed sets by ISO date (fallback to today if timestamp missing)
+        const sessionDates = new Map();
+        doneSets.forEach(s => {
+          const dt = (s.ts && typeof s.ts === 'string' && s.ts.length >= 10) ? s.ts.slice(0, 10) : formatDateISO();
+          const e1 = calcE1RM(s.w, s.r, s.rir ?? 0);
+          if (e1 > (sessionDates.get(dt) || 0)) sessionDates.set(dt, e1);
+        });
+
+        sessionDates.forEach((val, dt) => {
+          const rounded = Number(val.toFixed(1));
+          const existing = byDate.get(dt);
+          if (!existing || !existing.isApp || rounded > existing.val) {
+            byDate.set(dt, { date: dt, val: rounded, src: `App W${w}`, isApp: true });
+          }
+        });
+      });
+    }
+
+    return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function filterSeriesByLookback(series, lookback) {
+    if (!series.length || lookback === 'all') return series;
+    const days = lookback === '1y' ? 365 : 730;
+    const latestMs = Math.max(Date.now(), Date.parse(series[series.length - 1].date + 'T00:00:00') || Date.now());
+    const cutoffMs = latestMs - days * 24 * 60 * 60 * 1000;
+    const filtered = series.filter(pt => (Date.parse(pt.date + 'T00:00:00') || 0) >= cutoffMs);
+    return filtered.length ? filtered : series.slice(-1);
+  }
+
+  function build1RMChartHtml(bm) {
+    const fullSeries = getBenchmarkSeries(bm);
+    const pts = filterSeriesByLookback(fullSeries, strengthLookback);
+
+    if (!pts.length) {
+      return `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:24px 8px;">No 1RM data logged for this lift yet.</div>`;
+    }
+
+    const activeIdx = (selectedPointIdx !== null && selectedPointIdx >= 0 && selectedPointIdx < pts.length)
+      ? selectedPointIdx
+      : pts.length - 1;
+    const activePt = pts[activeIdx];
+
+    const firstPt = pts[0];
+    const lastPt = pts[pts.length - 1];
+    const diffKg = lastPt.val - firstPt.val;
+    const diffPct = firstPt.val > 0 ? (diffKg / firstPt.val) * 100 : 0;
+    const diffColor = diffKg > 0.05 ? 'var(--emerald)' : (diffKg < -0.05 ? 'var(--red)' : 'var(--muted)');
+    const diffSign = diffKg > 0 ? '+' : '';
+
+    // Chart geometry
+    const W = 340, H = 172;
+    const padL = 38, padR = 14, padT = 16, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const vals = pts.map(p => p.val);
+    const peakRef = bm.peak || 0;
+    const rawMin = Math.min(...vals);
+    const rawMax = Math.max(...vals, peakRef > 0 ? peakRef : 0);
+    const spread = Math.max(8, rawMax - rawMin);
+    const yMin = Math.max(0, Math.floor((rawMin - spread * 0.14) / 2) * 2);
+    const yMax = Math.ceil((rawMax + spread * 0.14) / 2) * 2;
+    const ySpan = Math.max(4, yMax - yMin);
+
+    const times = pts.map(p => Date.parse(p.date + 'T00:00:00') || 0);
+    const tMin = Math.min(...times);
+    const tMax = Math.max(...times);
+    const tSpan = tMax - tMin;
+
+    const xOf = (i) => {
+      if (pts.length === 1) return padL + plotW * 0.5;
+      if (tSpan <= 0) return padL + (i / (pts.length - 1)) * plotW;
+      return padL + ((times[i] - tMin) / tSpan) * plotW;
+    };
+    const yOf = (v) => padT + plotH - ((v - yMin) / ySpan) * plotH;
+
+    // 4 Y-axis gridlines
+    const yTicks = [0, 1, 2, 3].map(k => {
+      const v = yMin + (k / 3) * ySpan;
+      return { v, y: yOf(v) };
+    });
+
+    const coords = pts.map((p, i) => ({ x: xOf(i), y: yOf(p.val), pt: p, idx: i }));
+    const polyPts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+    const areaPts = coords.length > 1
+      ? `${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polyPts} ${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`
+      : '';
+
+    const peakY = peakRef > 0 ? yOf(peakRef) : null;
+    const midDate = pts.length >= 3 ? fmtShortDate(pts[Math.floor(pts.length / 2)].date) : '';
+    const hasExcelHistory = fullSeries.some(p => !p.isApp);
+    const hasAppLogs = fullSeries.some(p => p.isApp);
+
+    return `
+      <div class="stat-grid" style="margin-bottom:10px;">
+        <div class="stat-box">
+          <div class="stat-label">Period Start</div>
+          <div class="stat-val" style="font-size:16px;">${firstPt.val.toFixed(1)} kg</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Latest 1RM</div>
+          <div class="stat-val" style="font-size:16px;color:var(--cyan);">${lastPt.val.toFixed(1)} kg</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Change</div>
+          <div class="stat-val" style="font-size:14px;color:${diffColor};">${diffSign}${diffKg.toFixed(1)} kg<div style="font-size:10.5px;font-weight:700;">(${diffSign}${diffPct.toFixed(1)}%)</div></div>
+        </div>
+      </div>
+
+      <div class="chart-readout">
+        <span><strong style="color:var(--text);">${activePt.date}</strong> <span style="color:var(--dim);">•</span> <span style="color:${activePt.isApp ? 'var(--emerald)' : 'var(--cyan)'};font-weight:700;">${activePt.src}</span></span>
+        <span style="font-weight:800;font-size:14px;color:var(--text);">${activePt.val.toFixed(1)} kg</span>
+      </div>
+
+      <div class="chart-shell">
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:176px;display:block;overflow:visible;">
+          <defs>
+            <linearGradient id="oneRmAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+
+          ${yTicks.map(t => `
+            <line x1="${padL}" y1="${t.y.toFixed(1)}" x2="${W - padR}" y2="${t.y.toFixed(1)}" stroke="#1e2a3f" stroke-width="1" />
+            <text x="${padL - 6}" y="${(t.y + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="9.5" font-weight="600">${Math.round(t.v)}</text>
+          `).join('')}
+
+          ${peakY !== null ? `
+            <line x1="${padL}" y1="${peakY.toFixed(1)}" x2="${W - padR}" y2="${peakY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85" />
+            <text x="${W - padR}" y="${Math.max(10, peakY - 4).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="9.5" font-weight="700">Peak ${peakRef} kg</text>
+          ` : ''}
+
+          ${areaPts ? `<polygon points="${areaPts}" fill="url(#oneRmAreaGrad)" />` : ''}
+          ${coords.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${polyPts}" />` : ''}
+
+          ${coords.map(c => {
+            const isSel = c.idx === activeIdx;
+            const fill = c.pt.isApp ? '#10b981' : '#38bdf8';
+            return `
+              <g data-chart-pt="${c.idx}" style="cursor:pointer;">
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="12" fill="transparent" />
+                ${isSel ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6.5" fill="none" stroke="#f1f5f9" stroke-width="1.8" />` : ''}
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isSel ? '4.2' : '3.4'}" fill="${fill}" />
+              </g>
+            `;
+          }).join('')}
+
+          <text x="${padL}" y="${H - 6}" text-anchor="start" fill="#64748b" font-size="9.5" font-weight="600">${fmtShortDate(firstPt.date)}</text>
+          ${midDate ? `<text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">${midDate}</text>` : ''}
+          ${pts.length > 1 ? `<text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#64748b" font-size="9.5" font-weight="600">${fmtShortDate(lastPt.date)}</text>` : ''}
+        </svg>
+      </div>
+
+      <div class="chart-legend">
+        <div>
+          ${hasExcelHistory ? `<span style="margin-right:10px;"><span class="legend-dot" style="background:var(--cyan);"></span>Excel</span>` : ''}
+          ${hasAppLogs ? `<span><span class="legend-dot" style="background:var(--emerald);"></span>App (RIR-Adj)</span>` : ''}
+        </div>
+        <span>${pts.length} point${pts.length === 1 ? '' : 's'} • Tap dot to inspect</span>
+      </div>
+    `;
+  }
+
   function renderProgress() {
     const container = document.getElementById('view-progress');
     const sortedW = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
@@ -2277,33 +2616,54 @@
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>Excel 1RM (RIR-Adj) vs. Peak</span>
-          <button class="mini-btn" id="copyExcel1rmBtn">Copy for Excel</button>
+        <div class="card-title" style="gap:8px;flex-wrap:wrap;">
+          <span>1RM Progress (RIR-Adj)</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="seg-toggle" role="tablist" aria-label="1RM View Mode">
+              <button class="seg-btn ${strengthViewMode === 'table' ? 'active' : ''}" data-strength-view="table">Table</button>
+              <button class="seg-btn ${strengthViewMode === 'graph' ? 'active' : ''}" data-strength-view="graph">Graph</button>
+            </div>
+          </div>
         </div>
-        <div style="font-size:11px;color:var(--muted);margin:-4px 0 8px;">
-          Best completed set per lift • Epley <code>W × (1 + (R + RIR) / 30)</code>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Basic-Fit Lift</th>
-              <th class="num">1RM / Wk</th>
-              <th class="num">Peak</th>
-              <th class="num">%</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${tracked.map(t => `
+
+        ${strengthViewMode === 'table' ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 0 8px;flex-wrap:wrap;">
+            <span style="font-size:11px;color:var(--muted);">Tap any lift to view 1RM graph • Epley (R+RIR)</span>
+            <button class="mini-btn" id="copyExcel1rmBtn" style="padding:4px 8px;font-size:11px;">Copy for Excel</button>
+          </div>
+          <table class="data-table">
+            <thead>
               <tr>
-                <td style="font-weight:600;">${t.name}</td>
-                <td class="num">${t.cur ? `<strong>${t.cur.toFixed(1)}</strong> <span style="color:var(--dim);">W${t.wk}</span>` : `<span style="color:var(--muted);">${t.nov26} (Nov)</span>`}</td>
-                <td class="num" style="color:var(--muted);">${t.peak}</td>
-                <td class="num" style="font-weight:800;color:${t.pct >= 100 ? 'var(--emerald)' : (t.pct >= 88 ? 'var(--cyan)' : 'var(--amber)')};">${t.pct}%</td>
+                <th>Basic-Fit Lift</th>
+                <th class="num">1RM / Wk</th>
+                <th class="num">Peak</th>
+                <th class="num">%</th>
               </tr>
-            `).join('')}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${tracked.map((t, idx) => `
+                <tr class="clickable-row" data-bm-idx="${idx}">
+                  <td style="font-weight:600;">${t.name}</td>
+                  <td class="num">${t.cur ? `<strong>${t.cur.toFixed(1)}</strong> <span style="color:var(--dim);">W${t.wk}</span>` : `<span style="color:var(--muted);">${t.nov26} (Nov)</span>`}</td>
+                  <td class="num" style="color:var(--muted);">${t.peak}</td>
+                  <td class="num" style="font-weight:800;color:${t.pct >= 100 ? 'var(--emerald)' : (t.pct >= 88 ? 'var(--cyan)' : 'var(--amber)')};">${t.pct}%<span class="row-chev">›</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : `
+          <div class="graph-toolbar">
+            <select class="lift-select" id="benchmarkSelect" aria-label="Select Lift">
+              ${EXCEL_BENCHMARKS.map((bm, idx) => `<option value="${idx}" ${idx === selectedBenchmarkIdx ? 'selected' : ''}>${bm.label}</option>`).join('')}
+            </select>
+            <div class="range-pills" role="group" aria-label="Lookback Period">
+              <button class="range-btn ${strengthLookback === '1y' ? 'active' : ''}" data-lookback="1y">1Y</button>
+              <button class="range-btn ${strengthLookback === '2y' ? 'active' : ''}" data-lookback="2y">2Y</button>
+              <button class="range-btn ${strengthLookback === 'all' ? 'active' : ''}" data-lookback="all">All</button>
+            </div>
+          </div>
+          ${build1RMChartHtml(EXCEL_BENCHMARKS[selectedBenchmarkIdx] || EXCEL_BENCHMARKS[0])}
+        `}
       </div>
 
       <div class="card">
@@ -2498,8 +2858,48 @@
     renderAll();
   });
 
-  // Progress bodyweight & Excel 1RM copy actions
+  // Progress bodyweight, 1RM Table/Graph toggle, lookback & Excel copy actions
+  document.getElementById('view-progress').addEventListener('change', (e) => {
+    if (e.target.id === 'benchmarkSelect') {
+      selectedBenchmarkIdx = Number(e.target.value) || 0;
+      selectedPointIdx = null;
+      renderProgress();
+    }
+  });
+
   document.getElementById('view-progress').addEventListener('click', async (e) => {
+    const viewBtn = e.target.closest('[data-strength-view]');
+    if (viewBtn) {
+      strengthViewMode = viewBtn.dataset.strengthView;
+      selectedPointIdx = null;
+      renderProgress();
+      return;
+    }
+
+    const row = e.target.closest('tr[data-bm-idx]');
+    if (row) {
+      selectedBenchmarkIdx = Number(row.dataset.bmIdx) || 0;
+      strengthViewMode = 'graph';
+      selectedPointIdx = null;
+      renderProgress();
+      return;
+    }
+
+    const rangeBtn = e.target.closest('[data-lookback]');
+    if (rangeBtn) {
+      strengthLookback = rangeBtn.dataset.lookback;
+      selectedPointIdx = null;
+      renderProgress();
+      return;
+    }
+
+    const chartPt = e.target.closest('[data-chart-pt]');
+    if (chartPt) {
+      selectedPointIdx = Number(chartPt.dataset.chartPt);
+      renderProgress();
+      return;
+    }
+
     if (e.target.id === 'copyExcel1rmBtn') {
       const lines = ['Exercise\tRIR_Adj_1RM_kg\tWeek\tNov26_kg\tPeak_kg'];
       EXCEL_BENCHMARKS.forEach(bm => {
@@ -2577,7 +2977,7 @@
     }
     const el = document.getElementById('pwaStatusBadges');
     el.innerHTML = `
-      <span class="badge badge-amber">v5 Top/BO • RIR-Adj 1RM</span>
+      <span class="badge badge-amber">v6 Top/BO • 1RM Graphs</span>
       <span class="badge ${isStandalone ? 'badge-emerald' : 'badge-amber'}">${isStandalone ? 'Installed Home Screen App' : 'Safari Tab (Add to Home Screen)'}</span>
       <span class="badge ${swActive ? 'badge-emerald' : 'badge-muted'}">${swActive ? 'Offline Cache Ready' : 'Online Mode'}</span>
       <span class="badge ${persisted ? 'badge-emerald' : 'badge-cyan'}">${persisted ? 'Persistent Storage Granted' : 'LocalStorage Active'}</span>
@@ -2671,7 +3071,8 @@
         settings: { ...base.settings, ...(parsed.settings || {}) },
         logs: parsed.logs || {},
         restChecks: parsed.restChecks || {},
-        weights: Array.isArray(parsed.weights) && parsed.weights.length ? parsed.weights : base.weights
+        weights: Array.isArray(parsed.weights) && parsed.weights.length ? parsed.weights : base.weights,
+        excelHistory: (parsed.excelHistory && typeof parsed.excelHistory === 'object') ? parsed.excelHistory : {}
       };
       saveState();
       initWeekSelect();
